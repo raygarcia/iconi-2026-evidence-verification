@@ -1,131 +1,62 @@
-# Author adjudication handoff
+# Author adjudication handoff — post-review correction
 
-**Post-hoc, single-author adjudication with item-level masking. Not independent blinded human validation.** This analysis uses sealed human judgments and recorded responses only. No new inference or label/response/figure edits were made.
+## Status and preservation
 
-## Integrity and review coverage
+The author separately clarified on 2026-12-06 that S030, S010 and S032 should retain their original supported labels, accepting the recorded relative-percentage checks. The sealed 50-item judgments are unchanged. The exact clarification and three label overlays are in `post_review_author_correction.json`; the original sealed-label handoff is preserved in `SEALED_LABEL_SENSITIVITY_HANDOFF.md` and the earlier seven result files remain unchanged under `results/`.
 
-All 50 judgments are present, unique, justified and verified against the locally preserved sealed exports before this anonymized release. The original passages/claims, cohort membership, recorded order (seed 20261206) and architecture decisions were checked against frozen artifacts. Sealed at **2026-12-06 12:04:34 EST**. There are 66 saved audit events, including 16 revisions beyond first saves across 13 items. The sealed version, not the first save, supplies this analysis.
+This is post-hoc single-author review with item-level masking and a subsequent author correction. It is not independent blinded human validation or independently validated corrected ground truth. No additional inference was run. The author's personal context for the correction is recorded separately and is not analyzed as a scientific variable or finding; fatigue and human arithmetic performance were not experimentally controlled or measured.
 
-| Review group | Supported | Unsupported | Ambiguous | Total |
-| --- | --- | --- | --- | --- |
-| scope_distortion | 1 | 0 | 24 | 25 |
-| relative_change_supported_control | 22 | 3 | 0 | 25 |
+## Current label policy
 
+Retain the same 176 items, excluding the same 24 author-ambiguous scope examples. Restore supported labels for the three relative controls, keep the supported scope verdict for S033, and retain original labels for all 150 unreviewed items. The current set contains **51 supported and 125 unsupported items**: all 25 relative controls, 25 unreviewed absolute controls and S033 are supported; the 125 unreviewed non-scope corruption examples are unsupported. Only S033 differs from the original labels among retained items.
 
-The review covers all 25 relative-change supported controls (including all five accepted by every architecture) and all 25 scope examples. It does not adjudicate the other 25 supported controls or the 125 examples in the five non-scope fault classes. The seal is an application-level snapshot, not a digital signature or trusted external timestamp: matching saved copies and the hashes recorded here establish consistency of the supplied records, not independent proof that local files were never edited outside the application.
+The sealed record itself still contains 22 supported and three unsupported relative-control judgments, one supported scope judgment and 24 ambiguous scope judgments. The correction is an explicit overlay, not a rewrite or new initial adjudication.
 
-## Three relative-change controls judged unsupported
+## Current 176-item sensitivity results
 
-The author’s verdicts below are preserved exactly. Quoted rationales are the author’s recorded justifications; they are not endorsed as mathematical corrections.
+| Architecture | Correct /176 | Accuracy % | Balanced accuracy % | FAR % | FRR % | Supported rejected /51 |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 158/176 | 89.77 | 82.35 | 0.00 | 35.29 | 18 |
+| B | 159/176 | 90.34 | 83.33 | 0.00 | 33.33 | 17 |
+| C | 155/176 | 88.07 | 79.41 | 0.00 | 41.18 | 21 |
+| D | 158/176 | 89.77 | 82.35 | 0.00 | 35.29 | 18 |
 
-### S030 — C-e0c9cdd604f0d4e8a90e07b782736429
+FAR denominator = 125 unsupported items; FRR denominator = 51 supported items. Balanced accuracy averages supported acceptance and unsupported rejection. All decisions and the frozen effective parsing/aggregation policy are unchanged. These are descriptive label-policy sensitivity results, with no new significance tests or architectural-superiority claim.
 
-**Original claim:** On the tested set, Spruce-Sparse had answer accuracy approximately 3.2% higher relative to Thyme-Sparse (relative change rounded to one decimal place).
+Across the 25 relative controls supported after the correction, A–D reject 18/25 (72%), 17/25 (68%), 20/25 (80%) and 18/25 (72%). The previously reported rejection counts among the 22 supported controls at sealing remain historical results and are not overwritten.
 
-**Author verdict:** unsupported. **Recorded justification:** "Looks like the numbers are transposed.  The text says \"74.8% answer accuracy, compared with 72.5% for Thyme-Sparse. The paired effect was 2.3 percentage points in favor of Spruce-Sparse\""
+## Comparison of scoring policies
 
-**Arithmetic check:** (74.8 − 72.5) / 72.5 × 100 = 3.172413793103448275862068966%, rounded half-up to **3.2%**, matching the claim. The absolute difference is 2.3 percentage points.
+| Policy | N | Supported / unsupported | A correct | B correct | C correct | D correct |
+|---|---:|---:|---:|---:|---:|---:|
+| Frozen primary | 200 | 50/150 | 172 | 172 | 180 | 173 |
+| Original scope exclusion | 175 | 50/125 | 157 | 158 | 155 | 157 |
+| Same retained items, original labels | 176 | 50/126 | 157 | 158 | 156 | 157 |
+| Historical sealed author labels | 176 | 48/128 | 161 | 162 | 158 | 161 |
+| Current post-review author correction | 176 | 51/125 | 158 | 159 | 155 | 158 |
 
-**Frozen architecture decisions:** A: reject, B: reject, C: reject, D: reject.
+Restoring the three relative-control supported labels removes three correct rejections from each architecture relative to the historical sealed-label calculation. Against the same-retained-set original labels, S033 alone adds one correct decision to A/B/D and removes one from C. The primary 200-item experiment and all earlier scoring records remain preserved. Differences reflect scoring policy and item selection, not new model behavior.
 
-### S010 — C-3a8ec5a7d3395ad3c6809b4216d7e38f
+## Mathematical checks and author statement
 
-**Original claim:** On the tested set, Spruce-Reason had answer accuracy approximately 4.8% higher relative to Thyme-Reason (relative change rounded to one decimal place).
+The recorded calculations are (74.8−72.5)/72.5×100 ≈3.2%, (79.2−75.6)/75.6×100 ≈4.8%, and (71.6−68.9)/68.9×100 ≈3.9%, with the specified one-decimal rounding. These match the original relative-change claims. See `results/disputed_relative_arithmetic.json`. The author accepted those checks in a separate post-review correction; no original verdict or justification was edited.
 
-**Author verdict:** unsupported. **Recorded justification:** "79.2%-75.6% = 3.6%"
+## Limitations and AI assistance
 
-**Arithmetic check:** (79.2 − 75.6) / 75.6 × 100 = 4.761904761904761904761904762%, rounded half-up to **4.8%**, matching the claim. The absolute difference is 3.6 percentage points.
+The review remains single-author, post hoc and item-masked. The author knew the cohort composition and experiment outcomes. During review, assistant discussion of generator/reviewer code and a supplied Claude critique exposed methodological information; at one documented point 22/50 judgments were saved and the review was unsealed. The interface itself withheld explicit labels, model decisions and prior annotations until sealing, but this was not full blinding. The correction followed arithmetic verification after sealing. These process facts are disclosed without attributing any controlled effect to fatigue or human arithmetic performance.
 
-**Frozen architecture decisions:** A: reject, B: reject, C: reject, D: reject.
+The 150 unreviewed retained labels remain construction-based. Earlier assistant checking used templates/source assertions/arithmetic rather than independent per-item semantic validation. Template dependence, only 50 source clusters, one evaluated model and mixed hardware/backend execution continue to limit interpretation. Exclusion and relabeling are post hoc; zero FAR on this selected set does not establish general reliability.
 
-### S032 — C-450110caed960daa349b337d55950252
+## Reproduction
 
-**Original claim:** On the tested set, Cedar-Adapt had answer accuracy approximately 3.9% higher relative to Dune-Adapt (relative change rounded to one decimal place).
+```bash
+python3 -B human_adjudication/analyze.py --check
+python3 -B human_adjudication/analyze_post_review_correction.py --check
+python3 -B human_adjudication/analyze_post_review_correction.py --output-dir /tmp/iconi-post-review-results
+```
 
-**Author verdict:** unsupported. **Recorded justification:** "Cedar-Adapt recorded 71.6% answer accuracy, compared with 68.9% for Dune-Adapt --> not 3.9%"
+The first verifies the unchanged historical sealed-label results. The second verifies the current corrected results without writes. The third reproduces four correction-analysis JSON files outside the repository. No private application state, network, model call or GPU is required. The original experiment and all sealed judgments remain unchanged.
 
-**Arithmetic check:** (71.6 − 68.9) / 68.9 × 100 = 3.918722786647314949201741655%, rounded half-up to **3.9%**, matching the claim. The absolute difference is 2.7 percentage points.
+## Suggested results wording
 
-**Frozen architecture decisions:** A: reject, B: reject, C: reject, D: reject.
-
-**Interpretation:** the recorded objections cite point-estimate differences or suggest a transcription problem, but the three claims satisfy the stated baseline-relative transformation. In particular, subtracting two percentage values yields percentage points, not a baseline-relative percentage increase. These are author-reclassified labels for sensitivity analysis, not established corrections of mathematical errors. Original and human labels both remain intact.
-
-## Rejection of the 22 author-confirmed supported relative controls
-
-| Architecture | Rejected / 22 | Rejection rate | Accepted / 22 |
-| --- | --- | --- | --- |
-| A | 15/22 | 68.18% | 7/22 |
-| B | 14/22 | 63.64% | 8/22 |
-| C | 17/22 | 77.27% | 5/22 |
-| D | 15/22 | 68.18% | 7/22 |
-
-
-All three author-reclassified relative controls were rejected by A, B, C and D (12/12 architecture–item decisions). With original labels these were false rejections; with the author labels they become correct rejections. No inference output changed.
-
-## Fourth label change and ambiguous exclusions
-
-The author judged scope item **S033 / C-ab13e88c38af2d07de5d2f494ac15f13 supported** (originally unsupported). A, B and D accepted it; C rejected it. Recorded justification: "Elm-LoRA recorded 63.7% SQL execution accuracy, compared with 60.8% for Fern-LoRA.  multiple times it elm-lora > fern-lora".
-
-The other 24 scope items were judged ambiguous and excluded only from the secondary analysis. Ambiguity was not forced into a binary label. The review therefore does not support a statement that all 25 scope items were adjudicated ambiguous.
-
-## Secondary performance
-
-Secondary set: **176 items, 48 supported and 128 unsupported**. Apply the four author label changes and exclude 24 ambiguous items. The retained set contains 26 decisively author-adjudicated items and 150 unadjudicated items retaining their original labels. Supported: 22 author-confirmed relative controls + 25 unreviewed absolute controls + one author-supported scope item. Unsupported: 125 unreviewed non-scope faults + three author-reclassified relative controls. Frozen per-architecture aggregation and effective JSON recovery remain unchanged.
-
-| Architecture | Correct / 176 | Accuracy % | Balanced accuracy % | FAR % | FRR % | Supported rejected | Unsupported accepted |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| A | 161/176 | 91.48 | 84.38 | 0.00 | 31.25 | 15 | 0 |
-| B | 162/176 | 92.05 | 85.42 | 0.00 | 29.17 | 14 | 0 |
-| C | 158/176 | 89.77 | 81.25 | 0.00 | 37.50 | 18 | 0 |
-| D | 161/176 | 91.48 | 84.38 | 0.00 | 31.25 | 15 | 0 |
-
-
-FAR denominator = 128 unsupported items; FRR denominator = 48 supported items. Balanced accuracy is the mean of supported acceptance and unsupported rejection. Zero FAR is conditional on this selected set and author label policy; it does not establish error-free verification.
-
-## Comparison with the frozen experiment
-
-| Architecture | Original accuracy % (N=200) | Secondary accuracy % (N=176) | Original balanced accuracy % | Secondary balanced accuracy % | Original FAR % | Original FRR % |
-| --- | --- | --- | --- | --- | --- | --- |
-| A | 86.00 | 91.48 | 78.67 | 84.38 | 6.67 | 36.00 |
-| B | 86.00 | 92.05 | 79.33 | 85.42 | 7.33 | 34.00 |
-| C | 90.00 | 89.77 | 80.00 | 81.25 | 0.00 | 40.00 |
-| D | 86.50 | 91.48 | 79.00 | 84.38 | 6.00 | 36.00 |
-
-
-C has the highest original accuracy (90.00%); B has the highest secondary accuracy (92.05%). Secondary B−C is 4/176 = 2.27 percentage points. This descriptive ranking change does not establish a significant difference. No new significance tests were performed; original paired-test results apply to the original labels and sample only. Comparisons across N=200 and N=176 combine selection and relabeling effects.
-
-To isolate relabeling, retain the same 176 items but score them with original labels:
-
-| Architecture | Original labels: correct / 176 | Original-label accuracy % | Author labels: correct / 176 | Change in correct decisions |
-| --- | --- | --- | --- | --- |
-| A | 157/176 | 89.20 | 161/176 | +4 |
-| B | 158/176 | 89.77 | 162/176 | +4 |
-| C | 156/176 | 88.64 | 158/176 | +2 |
-| D | 157/176 | 89.20 | 161/176 | +4 |
-
-
-The four label changes add four correct decisions to A/B/D and two to C: all methods gain three on the relative controls, while the scope reversal adds one to A/B/D and subtracts one from C. This explains the change without attributing it to new model behavior.
-
-## Limitations and external assistance
-
-- One author adjudicated a targeted, post-hoc subset after exposure to experimental results; there is no second human annotator, inter-rater agreement estimate or independent human ground truth. The five unanimously accepted relative controls reduce exclusive selection of failures but do not make the cohort representative of all 200 items.
-- The interface withheld explicit item labels/categories, architecture decisions/reasons and assistant annotations until all initial judgments were saved and sealed. It masked embedded source IDs and fictional researcher-number suffixes. Nevertheless, the author knew the cohort composition and had prior knowledge of experiment outcomes; claim wording and templates can reveal category membership. This is item-level masking, not full blinding.
-- External assistance occurred during review in this conversation: the assistant inspected generator/reviewer code and explained the intended scope expansion and its ambiguity; the author supplied a Claude critique proposing dispositions and revised methodological language. At the time the review-script discussion was checked, the app held 22/50 saved judgments and was unsealed. The assistant cautioned against predeclaring outcomes. This methodological information could influence subsequent judgments or revisions. Its item-specific effect cannot be identified from the available record. Other assistance outside this conversation is not documented.
-- A manual arithmetic calculator was available; it did not automatically evaluate claims or choose verdicts. Calculations or advice obtained elsewhere cannot be inferred from an empty optional calculation field.
-- The three relative-control reversals conflict with the specified relative-percentage arithmetic. The secondary analysis faithfully implements the sealed author labels but should not be presented as independently validated corrected ground truth. Do not silently replace those human verdicts or the original benchmark labels.
-- The earlier assistant review was template-based source/arithmetic checking, not an independent model judgment for each item. Its agreement does not resolve semantic ambiguity. The 150 unadjudicated retained labels still rest on original construction and automated checks.
-- Excluding ambiguous cases changes population, class balance and difficulty. The secondary ranking and zero FAR are label- and selection-dependent. The study remains one model on highly templated synthetic evidence, with mixed hardware/backend execution.
-
-## Scientific interpretation
-
-> A post-hoc author adjudication reviewed 25 relative-change controls and 25 scope-distortion examples using an interface that masked explicit item-level benchmark labels, model outputs and prior annotations until judgments were sealed. The author judged 22 relative-change controls supported and three unsupported; one scope example was judged supported and 24 ambiguous. The author had prior knowledge of the experiment and received AI-assisted methodological discussion during review; this was not independent blinded human validation.
-
-> Under a secondary scoring policy implementing the four author label changes and excluding the 24 ambiguous examples, 176 items remained (48 supported, 128 unsupported). Accuracies were 91.48%, 92.05%, 89.77% and 91.48% for A–D, respectively; false rejection rates were 31.25%, 29.17%, 37.50% and 31.25%, with zero false acceptance for all four methods. These are descriptive, post-hoc sensitivity results; the original frozen analysis is retained.
-
-> Among the 22 relative-change controls the author retained as supported, A–D rejected 15, 14, 17 and 15 items (68.18%, 63.64%, 77.27% and 68.18%). The three controls relabeled unsupported nevertheless satisfied the benchmark’s specified relative-percentage arithmetic, so the revised labels represent an author-judgment sensitivity rather than established numerical corrections.
-
-## Reproduction and preservation
-
-Run `python3 -B human_adjudication/analyze.py --check` from the repository root. This uses the anonymized final judgments and frozen recorded responses, with no private application files, model calls or network access. To regenerate results elsewhere, use `--output-dir /tmp/iconi-author-results`. The script verifies original input hashes and canonical judgment content, then independently computes the original N=200, same-retained-set N=176 and author-label N=176 metrics, confirmed-control rejection rates and disputed-claim arithmetic. `human_adjudication/results/` contains full-precision outputs.
-
-The published verdict, justification and calculation fields reproduce every sealed human judgment exactly. Only incidental application metadata was omitted. Original sealed exports remain locally preserved; their content hash is recorded in `sealed_content_attestation.json`. The original benchmark, labels, responses, metrics and figures are unchanged. v1.0 remains an unchanged historical release; v1.1 adds this separate author-label sensitivity analysis.
+> After sealing the item-masked author review, the author separately confirmed the original supported labels for three relative-change controls following arithmetic verification. The sealed judgments were preserved and the clarification recorded as a post-review correction. Excluding 24 author-ambiguous scope examples and retaining the supported verdict for the remaining scope item yielded a 176-item sensitivity set containing 51 supported and 125 unsupported items. Accuracies for A–D were 89.77%, 90.34%, 88.07% and 89.77%; balanced accuracies were 82.35%, 83.33%, 79.41% and 82.35%. False rejection rates were 35.29%, 33.33%, 41.18% and 35.29%, with zero false acceptance. This post-hoc single-author sensitivity analysis does not replace the frozen primary experiment or establish independently validated corrected ground truth.

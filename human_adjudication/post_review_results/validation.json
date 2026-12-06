@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "sealed_judgments_unchanged": true,
+  "historical_results_unchanged": true,
+  "primary_artifact_hashes_verified": true,
+  "new_inference_calls": 0,
+  "retained_n": 176,
+  "supported_n": 51,
+  "unsupported_n": 125,
+  "ambiguous_excluded": 24,
+  "post_review_corrections": 3,
+  "net_changes_from_original_labels": 1,
+  "interpretation": "Post-hoc author-label sensitivity after a separately recorded correction; not independent ground-truth validation.",
+  "fatigue_or_human_arithmetic_performance_analyzed": false
+}

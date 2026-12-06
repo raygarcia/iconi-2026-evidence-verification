@@ -13,5 +13,15 @@
   "human_verdicts_modified": false,
   "primary_results_modified": false,
   "visibility_at_preparation": "private_pending_author_approval",
-  "unauthenticated_public_access_verified": false
+  "unauthenticated_public_access_verified": false,
+  "post_review_author_correction_separately_recorded": true,
+  "current_author_label_sensitivity": {
+    "n": 176,
+    "supported": 51,
+    "unsupported": 125,
+    "ambiguous_excluded": 24
+  },
+  "historical_sealed_label_results_preserved": true,
+  "fatigue_or_human_arithmetic_performance_analyzed": false,
+  "post_review_files_regenerated_byte_identical": 4
 }

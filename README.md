@@ -46,10 +46,10 @@ Strict JSON/schema checks passed for 2,675 responses. The frozen deterministic e
 
 - **N=200 primary:** 50 supported /150 unsupported; frozen labels and aggregation.
 - **N=175 scope exclusion:** 50 /125; remove all 25 original scope examples.
-- **N=176 author-label sensitivity:** 48 /128; apply four author label changes and exclude 24 author-ambiguous items. Original labels remain on 150 unreviewed items.
+- **N=176 current author-label sensitivity:** 51 /125 after a separately recorded post-review correction; restore three supported relative controls, retain one supported scope verdict and exclude 24 author-ambiguous items. Original labels remain on 150 unreviewed items. The historical sealed-label calculation (48 /128) is preserved separately.
 - **Exploratory k-of-6:** original N=200 labels and recorded C/D outputs; thresholds do not replace the frozen k=6 primary rule.
 
-The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The three controls relabeled unsupported satisfy the specified relative-change arithmetic. Read the [mathematical checks](human_adjudication/results/disputed_relative_arithmetic.json) and [limitations/AI assistance disclosure](human_adjudication/LIMITATIONS_AND_ASSISTANCE.md). The released 50 final verdicts, justifications and calculation notes are exact; private application state and incidental save metadata are excluded.
+The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The author separately accepted the relative-change arithmetic and restored supported labels for three controls without editing the sealed judgments. See the [post-review correction](human_adjudication/post_review_author_correction.json) and [current sensitivity results](human_adjudication/post_review_results/performance.json). Read the [mathematical checks](human_adjudication/results/disputed_relative_arithmetic.json) and [limitations/AI assistance disclosure](human_adjudication/LIMITATIONS_AND_ASSISTANCE.md). The released 50 final verdicts, justifications and calculation notes are exact; private application state and incidental save metadata are excluded.
 
 ## Validate and reproduce
 
@@ -59,6 +59,7 @@ Read-only checks from this repository root:
 python3 phase1/validate_benchmark.py
 python3 verify_repository.py
 python3 -B human_adjudication/analyze.py --check
+python3 -B human_adjudication/analyze_post_review_correction.py --check
 ```
 
 To recompute the supplemental scientific checks from recorded data:

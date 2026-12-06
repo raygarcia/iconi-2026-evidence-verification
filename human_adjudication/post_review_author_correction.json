@@ -1,0 +1,46 @@
+{
+  "record_type": "post_review_author_correction",
+  "provided_by": "author_1",
+  "recorded_date": "2026-12-06",
+  "author_statement_verbatim": "Author clarification: I acknowledge that the three relative-change judgments (S030, S010 and S032) were arithmetic oversights during a fatigued review session. I accept the subsequent arithmetic verification and confirm their original supported labels.",
+  "author_instruction": "Preserve my sealed judgments unchanged and record this clarification separately as a post-review author correction.",
+  "interpretation_limit": "The author explanation is context only. Fatigue and human arithmetic performance were not experimentally controlled or measured; no scientific finding about either is asserted.",
+  "corrections": [
+    {
+      "source_id": "S030",
+      "claim_id": "C-e0c9cdd604f0d4e8a90e07b782736429",
+      "sealed_verdict": "unsupported",
+      "post_review_author_label": "supported",
+      "original_benchmark_label": "supported",
+      "sealed_judgment_modified": false
+    },
+    {
+      "source_id": "S010",
+      "claim_id": "C-3a8ec5a7d3395ad3c6809b4216d7e38f",
+      "sealed_verdict": "unsupported",
+      "post_review_author_label": "supported",
+      "original_benchmark_label": "supported",
+      "sealed_judgment_modified": false
+    },
+    {
+      "source_id": "S032",
+      "claim_id": "C-450110caed960daa349b337d55950252",
+      "sealed_verdict": "unsupported",
+      "post_review_author_label": "supported",
+      "original_benchmark_label": "supported",
+      "sealed_judgment_modified": false
+    }
+  ],
+  "ambiguous_exclusion_policy": "Exclude the same 24 author-ambiguous scope examples.",
+  "remaining_scope_label_change": "Retain the sealed supported verdict for S033.",
+  "sealed_judgments_sha256": "34f567d1e59638c6207dc0dd30fa6ec78bfc8f641b76f9b29c2ff68166429bd1",
+  "historical_sealed_results_sha256": {
+    "human_adjudication/results/ambiguous_exclusions.json": "5fb42cb59af2864ea322b0bb3b520c7bad821192a40c31444f9ed060e141382c",
+    "human_adjudication/results/confirmed_supported_rejections.json": "a543603a2a53b3ad1746626ec6a058b8685682077ec3d221d4da06ebda5fe1b1",
+    "human_adjudication/results/disputed_relative_arithmetic.json": "7acb4608ba77188066adca6ddd5edcc82ea2539190f6624ca3e5e3b0128fc641",
+    "human_adjudication/results/label_changes.json": "bf0c7c51edaf1df09b2c0291db021265a853eda26d9f655cb0157f697db12f15",
+    "human_adjudication/results/performance.json": "57aa1beb3276a37daa06ae5efb61ee9b9d0e5fedc1be5758f0d34b085bc331fd",
+    "human_adjudication/results/validation.json": "ede1335736458992f9c46c19ed00d5fd0c429b31059a9265f7e4cd19f1e271a9",
+    "human_adjudication/results/verdict_counts.json": "416382f1545561a89a89f7e79596c54283e088002f766d459f83a67d7b93858d"
+  }
+}

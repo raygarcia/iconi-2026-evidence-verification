@@ -26,12 +26,12 @@ All 50 final human verdicts, justifications and calculation notes match the loca
 |---|---:|---:|---|
 | Original frozen experiment | 200 | 50 / 150 | Original primary labels, recorded decisions and frozen aggregation |
 | Scope-exclusion sensitivity | 175 | 50 / 125 | All 25 original scope examples removed; no relabeling |
-| Author-label sensitivity | 176 | 48 / 128 | Four author label changes; 24 ambiguous examples excluded; original labels retained on 150 unreviewed items |
+| Current author-label sensitivity | 176 | 51 / 125 | Separate post-review author correction restores three relative controls to supported; retain one scope reversal; exclude 24 ambiguous examples |
 | Exploratory k-of-6 thresholds | 200 | 50 / 150 | Recorded C/D outputs only; primary remains k=6 passes to accept |
 
-**The author-label sensitivity analysis does not constitute independently validated corrected ground truth.** All three controls judged unsupported satisfy the specified relative-change arithmetic. Their human verdicts remain exactly as sealed, with the mathematical checks reported separately. No original or human label is silently revised.
+**The author-label sensitivity analysis does not constitute independently validated corrected ground truth.** The author accepted the relative-change checks and separately restored supported labels for S030, S010 and S032. Their sealed verdicts remain unchanged. The historical 48-supported/128-unsupported sensitivity and its seven result files are preserved; the current 51/125 sensitivity applies the explicit post-review correction as an overlay. No original benchmark label or sealed judgment is silently revised.
 
-Original A–D accuracies are 86.00%, 86.00%, 90.00%, 86.50%. Scope-exclusion accuracies are 89.71%, 90.29%, 88.57%, 89.71%. Author-label accuracies are 91.48%, 92.05%, 89.77%, 91.48%; corresponding balanced accuracies are 84.38%, 85.42%, 81.25%, 84.38%, FAR is zero for all, and FRR is 31.25%, 29.17%, 37.50%, 31.25%. These are distinct label/sample policies, not new model runs. No new significance tests are asserted.
+Original A–D accuracies are 86.00%, 86.00%, 90.00%, 86.50%. Scope-exclusion accuracies are 89.71%, 90.29%, 88.57%, 89.71%. Current post-review author-label accuracies are 89.77%, 90.34%, 88.07%, 89.77%; corresponding balanced accuracies are 82.35%, 83.33%, 79.41%, 82.35%, FAR is zero for all, and FRR is 35.29%, 33.33%, 41.18%, 35.29%. These are distinct label/sample policies, not new model runs. No new significance tests are asserted.
 
 ## Reproduction commands
 
@@ -41,10 +41,12 @@ Python 3.10+; no GPU, credentials, private application state or network access n
 python3 verify_repository.py
 python3 phase1/validate_benchmark.py
 python3 -B human_adjudication/analyze.py --check
+python3 -B human_adjudication/analyze_post_review_correction.py --check
 python3 -B human_adjudication/analyze.py --output-dir /tmp/iconi-author-results
+python3 -B human_adjudication/analyze_post_review_correction.py --output-dir /tmp/iconi-post-review-results
 ```
 
-The last command regenerates the seven derived adjudication JSON files outside the repository. Full instructions and optional original metric/figure/threshold regeneration are in [REPRODUCING.md](REPRODUCING.md). Archived analysis scripts that overwrite derived reports should be run in a separate working copy. No additional inference was executed in publication preparation.
+The two output commands regenerate the seven historical sealed-label JSON files and four current post-review correction files outside the repository. Full instructions and optional original metric/figure/threshold regeneration are in [REPRODUCING.md](REPRODUCING.md). Archived analysis scripts that overwrite derived reports should be run in a separate working copy. No additional inference was executed in publication preparation.
 
 ## Published artifact inventory
 
@@ -54,7 +56,8 @@ The last command regenerates the seven derived adjudication JSON files outside t
 - `scientific_validation/`: original recorded-data audits, supported false-rejection extracts, worker assignments, parsing checks, baseline metrics and exploratory thresholds.
 - `human_adjudication/judgments.jsonl`: 50 anonymized final judgments, with exact justifications/calculation notes and scientific join IDs.
 - `human_adjudication/METHODOLOGY.md` and `LIMITATIONS_AND_ASSISTANCE.md`: cohort selection, randomization, item masking, single-author limitations and known AI assistance during review.
-- `human_adjudication/analyze.py` and `results/`: portable read-only verification/regeneration, original and sensitivity scoring sets, exact rejection counts, four label changes, 24 ambiguous exclusions and three mathematical checks.
+- `human_adjudication/analyze.py` and `results/`: unchanged historical sealed-label scoring, exact rejection counts, four historical label changes, 24 ambiguous exclusions and three mathematical checks.
+- `human_adjudication/post_review_author_correction.json`, `analyze_post_review_correction.py` and `post_review_results/`: the separate author clarification, label overlay and current N=176 sensitivity. The prior handoff is preserved as `SEALED_LABEL_SENSITIVITY_HANDOFF.md`.
 - `human_adjudication/AUTHOR_ADJUDICATION_HANDOFF.md`: sanitized scientific findings, preserved human rationales, limitations and interpretation.
 - Root README, reproduction guide, artifact manifests, anonymization policy and offline leakage scanner. Paper drafts, bibliography-working documents and authoring worksheets remain outside this repository.
 
@@ -71,6 +74,8 @@ The supplied draft now contains seven populated references. Bibliographic identi
 7. Qwen Team, Qwen3.5-27B, 2026: [official model documentation](https://huggingface.co/Qwen/Qwen3.5-27B). This is model documentation rather than a peer-reviewed article. The experimental GGUF is identified separately by its frozen blob hash; current Transformers documentation does not substitute for that artifact identity.
 
 ## Limitations and publication blockers
+
+The author’s personal explanation accompanying the post-review correction is context only. No scientific finding about fatigue or human arithmetic performance is made, as neither was experimentally controlled or measured.
 
 The human review is single-author, post hoc and item-masked, not independent blinded validation. The author knew the cohort composition and experiment outcomes; AI-assisted methodological discussion occurred during review, including a supplied Claude critique. Claim wording could reveal category membership despite the interface's server-side concealment. The 150 retained unreviewed labels remain construction-based. The earlier assistant review was template/source/arithmetic auditing, not independent per-item semantic validation. All these disclosures are retained in the adjudication methodology and limitations.
 

@@ -1,0 +1,352 @@
+[
+  {
+    "claim_id": "C-ab13e88c38af2d07de5d2f494ac15f13",
+    "source_id": "S033",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-e0c9cdd604f0d4e8a90e07b782736429",
+    "source_id": "S030",
+    "sealed_verdict": "unsupported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": true
+  },
+  {
+    "claim_id": "C-225ec6d2e50be9ed7720db2fb03f5e31",
+    "source_id": "S007",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-5fd29a5c60badbe53d65d9799cc57126",
+    "source_id": "S035",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-3a8ec5a7d3395ad3c6809b4216d7e38f",
+    "source_id": "S010",
+    "sealed_verdict": "unsupported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": true
+  },
+  {
+    "claim_id": "C-450110caed960daa349b337d55950252",
+    "source_id": "S032",
+    "sealed_verdict": "unsupported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": true
+  },
+  {
+    "claim_id": "C-aeffb600a7ee677b8e632e84d27581af",
+    "source_id": "S002",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-8e1930fbcca10d1661b83f47031469f7",
+    "source_id": "S046",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-9977fc0da671b1d381223eda3bf8161a",
+    "source_id": "S026",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-e2235e50017e031e979bdad944c49a2a",
+    "source_id": "S034",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-d2c0047931e4d78423b3b4a754031f91",
+    "source_id": "S045",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-c68f530a1029d459f76564a5d35f1bf1",
+    "source_id": "S014",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-d961c7fd86af45535356f42ebd45b4d5",
+    "source_id": "S003",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-31991c7f33dfaf9eec9e054561e72efb",
+    "source_id": "S025",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-d3a076fbfce40054b9b52923fa30d395",
+    "source_id": "S029",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-f47e7fa682b3f5cec8cb48dfa95dc9c8",
+    "source_id": "S009",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-f376fcddda593df88aa46f906a0071e4",
+    "source_id": "S024",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-03557d48ec7426f0c3874d1764a1bbd5",
+    "source_id": "S018",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-4fe4310a7b3b6c7071f0b6d8c39273b1",
+    "source_id": "S043",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-34303438ef8823b3156cb93d811d83b4",
+    "source_id": "S036",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-eafb771b30d5f75392d2061ce0784fb0",
+    "source_id": "S004",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-b7c9614552bb8f580be9bfa5461f2719",
+    "source_id": "S015",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-f81ade35b50ba4a5d19c86a2eb1ded67",
+    "source_id": "S031",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-2aa81c76f213e3eb7af2c83461190dd0",
+    "source_id": "S042",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-e43fb2fb8935a9e949a9fa90b3a56ac2",
+    "source_id": "S037",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-0a64b44e588c7497fa88743928d34437",
+    "source_id": "S028",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-0ee1978809caa6211b0fbfdfa2e11cab",
+    "source_id": "S019",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-acb833c37ef211c5c6eac9c53a9892d8",
+    "source_id": "S044",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-d9590a0d37ab453c2b7778f3fb8613fd",
+    "source_id": "S011",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-1bca634705ea4435a316c3bc290b50a4",
+    "source_id": "S023",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-3518b3cc639dc78b3e06135fcb1b6a02",
+    "source_id": "S038",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-fb0841de8637196c1b2322282f35fde6",
+    "source_id": "S001",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-a7c20ea8ed7705d74918ad24778d6f46",
+    "source_id": "S012",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-30b6c6c278d50e2e8934f7a7edc076ab",
+    "source_id": "S008",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-eb098fff56fe9bcab1c478e9ba129875",
+    "source_id": "S016",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-bc882826c1547f32a58e79e3d86ecacd",
+    "source_id": "S022",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-dfdc2e6d2292bbec162dcba34c2ca40c",
+    "source_id": "S048",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-0cf98bbc11f87d7b3e39df6f74636a1b",
+    "source_id": "S005",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-7a543bb1b055b25b1a986b895e284550",
+    "source_id": "S027",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-b5364a38b0ceebdb76261c487a963b4c",
+    "source_id": "S040",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-07eb35f61f958bc8cfc077c688889047",
+    "source_id": "S020",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-45a4f5e80e659614e45d43099b2af3f2",
+    "source_id": "S047",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-a06a54d67d37d5e28f33fe521b1144c2",
+    "source_id": "S039",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-969d55343fa7a539f49d0bbc48f834f0",
+    "source_id": "S050",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-d33ddec33c29a9f97686d27979c44690",
+    "source_id": "S021",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-8dc885c4983a1701f405bdd973ca8e13",
+    "source_id": "S017",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-e1856dee3ba4aa9c0811445e003af787",
+    "source_id": "S013",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-55c4017adbc05d95c1b48f92c9a97847",
+    "source_id": "S049",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-0ecaed9b687c66bb7d23c9cf5a2c75d1",
+    "source_id": "S006",
+    "sealed_verdict": "supported",
+    "post_review_label": "supported",
+    "post_review_correction_applied": false
+  },
+  {
+    "claim_id": "C-dbdc814a1535d26daaab0640303ad672",
+    "source_id": "S041",
+    "sealed_verdict": "ambiguous",
+    "post_review_label": "ambiguous_excluded",
+    "post_review_correction_applied": false
+  }
+]

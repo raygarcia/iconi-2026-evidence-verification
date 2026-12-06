@@ -10,6 +10,7 @@ Python 3.10+ is sufficient for these commands; they make no inference or network
 python3 verify_repository.py
 python3 phase1/validate_benchmark.py
 python3 -B human_adjudication/analyze.py --check
+python3 -B human_adjudication/analyze_post_review_correction.py --check
 ```
 
 The original validator regenerates the synthetic benchmark in a temporary directory for byte-level comparison, not by calling an LLM. `verify_repository.py` checks the current snapshot hashes. The archived phase-2 validator recomputes decisions and checks the protocol but writes `phase2/VALIDATION_REPORT.json`; run it only in a separate working copy. The author-analysis script additionally checks canonical judgment content, original input hashes and the original per-item prediction archive.
@@ -20,12 +21,20 @@ The original validator regenerates the synthetic benchmark in a temporary direct
 |---|---:|---:|---|---|
 | Frozen primary experiment | 200 | 50 / 150 | Original labels; A/B single response, C/D AND of six pass booleans | `phase2/metrics/aggregate_metrics.csv`; `human_adjudication/results/performance.json` |
 | Scope-exclusion sensitivity | 175 | 50 / 125 | Exclude all 25 original scope items; retain original labels | `phase2/metrics/sensitivity_excluding_review_flags.csv`; `human_adjudication/results/performance.json` |
-| Author-label sensitivity | 176 | 48 / 128 | Four author label changes; exclude 24 ambiguous items; keep original labels on 150 unreviewed items | `human_adjudication/analyze.py`; `human_adjudication/results/performance.json` |
+| Current author-label sensitivity | 176 | 51 / 125 | Separate post-review correction restores three relative controls to supported; retain one scope reversal; exclude 24 ambiguous items | `human_adjudication/analyze_post_review_correction.py`; `human_adjudication/post_review_results/performance.json` |
 | Exploratory aggregation thresholds | 200 | 50 / 150 | Original labels, same recorded C/D outputs; accept at k=1–6 true passes; primary remains k=6 | `scientific_validation/analyze_recorded_data.py`; `scientific_validation/exploratory_k_of_6.json` |
 
-The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. Three reversed relative-control labels conflict with the benchmark's specified relative-percentage arithmetic. The original and human labels are both retained explicitly.
+The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The three relative-control labels were restored to supported by an explicit post-review author correction after arithmetic verification. Original labels, sealed judgments and the earlier 48/128 sealed-label calculation remain preserved. The correction is an overlay, not an edited judgment.
 
-## Regenerate author-analysis outputs separately
+## Regenerate current post-review sensitivity separately
+
+```bash
+python3 -B human_adjudication/analyze_post_review_correction.py --output-dir /tmp/iconi-post-review-results
+```
+
+This generates four current sensitivity files (performance, sealed-to-corrected label mapping, relative-control rejection rates and validation) while checking preservation of the earlier results. No fatigue or human arithmetic-performance analysis is performed.
+
+## Regenerate historical sealed-label outputs separately
 
 ```bash
 python3 -B human_adjudication/analyze.py --output-dir /tmp/iconi-author-results

@@ -12,7 +12,7 @@ Entries could be revisited before sealing. The seal froze the final pre-comparis
 
 - **Primary N=200:** original frozen labels, responses and aggregation; never revised by this review.
 - **Scope-exclusion N=175:** all 25 original scope items excluded, with original labels on the retained 50 supported and 125 unsupported items.
-- **Author-label N=176:** exclude the 24 author-ambiguous scope items; apply the three relative-control unsupported verdicts and the one supported scope verdict. Retain original labels on the 150 unadjudicated items. This yields 48 supported and 128 unsupported items. It is a label-policy sensitivity, not independently validated corrected ground truth.
+- **Current author-label N=176:** exclude the same 24 ambiguous scope examples; apply the separate post-review correction restoring supported labels for three relative controls; retain the supported scope verdict. This yields 51 supported and 125 unsupported items. The historical sealed-label sensitivity (48/128) remains unchanged under `results/`. Neither policy is independently validated corrected ground truth.
 - **Exploratory thresholds:** reuse the original 200 recorded items, accepting at least k of six pass booleans for k=1–6 in C/D. The frozen primary rule remains k=6. Threshold results are separate from author-label sensitivity.
 
 For all analyses, FAR is unsupported items accepted divided by the relevant unsupported count; FRR is supported items rejected divided by the relevant supported count. Balanced accuracy is the mean of supported acceptance and unsupported rejection. The frozen effective JSON parsing policy and per-architecture aggregation are unchanged.
@@ -31,3 +31,9 @@ python3 -B human_adjudication/analyze.py --output-dir /tmp/iconi-author-results
 ```
 
 The first command verifies released results without writes. The second regenerates the seven derived JSON outputs in a separate directory. Both use only Python's standard library, released judgments and frozen artifacts. No application server, credentials, GPU, network access or model call is required.
+
+## Separately recorded post-review correction
+
+After sealing, the author accepted the arithmetic verification and confirmed the original supported labels of S030, S010 and S032. `post_review_author_correction.json` preserves that clarification separately; `post_review_results/` applies it as a label overlay. The 50 sealed verdicts, reasons and calculation notes are unchanged. The author’s personal explanation is not analyzed as a scientific variable: neither fatigue nor human arithmetic performance was experimentally controlled or measured.
+
+Run `python3 -B human_adjudication/analyze_post_review_correction.py --check` for the current 176-item analysis. The original analysis script still verifies the historical sealed-label results.

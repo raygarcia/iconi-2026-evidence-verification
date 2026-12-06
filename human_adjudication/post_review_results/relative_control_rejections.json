@@ -1,0 +1,30 @@
+[
+  {
+    "architecture": "A",
+    "post_review_confirmed_supported_relative_controls": 25,
+    "rejected": 18,
+    "accepted": 7,
+    "rejection_rate": 0.72
+  },
+  {
+    "architecture": "B",
+    "post_review_confirmed_supported_relative_controls": 25,
+    "rejected": 17,
+    "accepted": 8,
+    "rejection_rate": 0.68
+  },
+  {
+    "architecture": "C",
+    "post_review_confirmed_supported_relative_controls": 25,
+    "rejected": 20,
+    "accepted": 5,
+    "rejection_rate": 0.8
+  },
+  {
+    "architecture": "D",
+    "post_review_confirmed_supported_relative_controls": 25,
+    "rejected": 18,
+    "accepted": 7,
+    "rejection_rate": 0.72
+  }
+]
