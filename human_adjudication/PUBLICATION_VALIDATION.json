@@ -1,0 +1,17 @@
+{
+  "prepared_release": "iconi-2026-experiment-v1.1",
+  "preserved_original_release": "iconi-2026-experiment-v1.0",
+  "preserved_v1_files_excluding_mutable_readme_manifest": 106,
+  "sealed_private_files_unchanged": 5,
+  "public_judgments_exactly_match_sealed_content": 50,
+  "private_state_distributed": false,
+  "clean_copy_reproduction_commands_passed": 5,
+  "derived_results_regenerated_byte_identical": 7,
+  "leakage_findings": 0,
+  "incomplete_leakage_checks": 0,
+  "new_inference_calls": 0,
+  "human_verdicts_modified": false,
+  "primary_results_modified": false,
+  "visibility_at_preparation": "private_pending_author_approval",
+  "unauthenticated_public_access_verified": false
+}

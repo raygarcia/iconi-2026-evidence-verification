@@ -1,0 +1,52 @@
+# Reproducing the released analyses
+
+Run from the repository root after cloning or extracting the tagged source archive. v1.0 preserves the original experiment artifact release. v1.1 adds the separate author-adjudication package. Neither release implies independent validation of the revised author labels.
+
+## Verify the snapshot and scientific inputs
+
+Python 3.10+ is sufficient for these commands; they make no inference or network calls:
+
+```bash
+python3 verify_repository.py
+python3 phase1/validate_benchmark.py
+python3 -B human_adjudication/analyze.py --check
+```
+
+The original validator regenerates the synthetic benchmark in a temporary directory for byte-level comparison, not by calling an LLM. `verify_repository.py` checks the current snapshot hashes. The archived phase-2 validator recomputes decisions and checks the protocol but writes `phase2/VALIDATION_REPORT.json`; run it only in a separate working copy. The author-analysis script additionally checks canonical judgment content, original input hashes and the original per-item prediction archive.
+
+## Four separate analysis tracks
+
+| Analysis | N | Supported / unsupported | Labels and decisions | Reproduction / saved result |
+|---|---:|---:|---|---|
+| Frozen primary experiment | 200 | 50 / 150 | Original labels; A/B single response, C/D AND of six pass booleans | `phase2/metrics/aggregate_metrics.csv`; `human_adjudication/results/performance.json` |
+| Scope-exclusion sensitivity | 175 | 50 / 125 | Exclude all 25 original scope items; retain original labels | `phase2/metrics/sensitivity_excluding_review_flags.csv`; `human_adjudication/results/performance.json` |
+| Author-label sensitivity | 176 | 48 / 128 | Four author label changes; exclude 24 ambiguous items; keep original labels on 150 unreviewed items | `human_adjudication/analyze.py`; `human_adjudication/results/performance.json` |
+| Exploratory aggregation thresholds | 200 | 50 / 150 | Original labels, same recorded C/D outputs; accept at k=1–6 true passes; primary remains k=6 | `scientific_validation/analyze_recorded_data.py`; `scientific_validation/exploratory_k_of_6.json` |
+
+The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. Three reversed relative-control labels conflict with the benchmark's specified relative-percentage arithmetic. The original and human labels are both retained explicitly.
+
+## Regenerate author-analysis outputs separately
+
+```bash
+python3 -B human_adjudication/analyze.py --output-dir /tmp/iconi-author-results
+```
+
+This creates seven JSON files containing all three scoring sets plus a same-retained-set original-label comparison, verdict counts, the 22-control rejection rates, four label changes, ambiguous exclusions and mathematical checks. It requires no private review application files.
+
+## Original metric, figure and threshold analysis
+
+For rerunning the original NumPy/SciPy/Matplotlib analysis, use the documented version ranges in `requirements-analysis.txt`. Use a separate working copy because these archived scripts overwrite derived outputs there:
+
+```bash
+python3 phase2/scripts/analyze_experiment.py --final
+python3 phase2/scripts/make_figures.py
+python3 -B scientific_validation/analyze_recorded_data.py
+```
+
+The last command uses only the standard library and recomputes supplemental scientific records, including threshold sensitivity and encoding-recovery checks. It preserves the frozen primary inputs. Floating-point/plotting differences across library versions are not grounds to overwrite the archived outputs. Original statistical results and figures remain hashed in the released snapshot.
+
+## Historical documentation and inference replication
+
+`phase2/REPRODUCTION.md` is archived unchanged and contains historical workstation commands and original workspace-relative paths. The commands above are the portable release instructions. The original semantic-review script and reports are also preserved verbatim: their “independent assistant adjudication” terminology refers operationally to assistant-authored template/source/arithmetic checks, not independent per-item model or human semantic validation.
+
+No new inference is needed to reproduce any published analysis here. A genuinely new inference replication requires model weights, separately configured GPU/SSH hosts, explicit local UUID mappings and a new output copy with an empty checkpoint. Never remove the archived observations to force the runner to resubmit them. Model weights, private application state and credentials are not distributed.

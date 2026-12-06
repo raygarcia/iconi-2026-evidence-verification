@@ -18,12 +18,14 @@ Experimental artifact repository for **Fault Injection for Evaluating Large Lang
 | Blinded ground-truth review and scope ambiguity flags | [Semantic review](phase2/review/semantic_review_summary.md) |
 | Original experimental plots | [Figures](phase2/figures/) |
 | Recorded-data checks, error extracts and exploratory sensitivity | [Scientific validation](scientific_validation/README.md) |
+| Sealed author judgments, methodology and N=176 sensitivity | [Author adjudication](human_adjudication/METHODOLOGY.md) |
+| Portable release reproduction commands | [Reproducing the analyses](REPRODUCING.md) |
 | Dataset generation and validation code | [Phase 1](phase1/) |
 | GPU execution, monitoring and analysis code | [Phase 2 scripts](phase2/scripts/) |
 
 Synthetic passages and claims are generated deterministically from assistant-authored fixed templates and invented experiment records. Their reported source-study measurements and intervals are fictional, with no raw source-study trials. Details and seed are recorded in the dataset card. The verification responses and GPU measurements in Phase 2 are actual recorded experimental observations.
 
-Ground-truth review records document label interpretation and uncertainty. Ambiguity flags support the scope-exclusion sensitivity analysis. Parsing audits document how raw response text became scored decisions. These scientific checks are necessary to interpret and reproduce the reported results. The blinded review was assistant adjudication, not human validation; its exact model/version is not recorded in the frozen review artifacts.
+Ground-truth review records document label interpretation and uncertainty. Ambiguity flags support the scope-exclusion sensitivity analysis. Parsing audits document how raw response text became scored decisions. These scientific checks are necessary to interpret and reproduce the reported results. The original assistant audit used template/source/arithmetic rules, not independent per-item semantic judgments. It was not human validation. The later author review is post hoc, single-author and item-masked; it also is not independent blinded validation.
 
 ## Results
 
@@ -40,14 +42,23 @@ C minus A was +4 percentage points with Holm-adjusted source-cluster p=0.222 acr
 
 Strict JSON/schema checks passed for 2,675 responses. The frozen deterministic encoding policy recovered 125 literal-newline errors while preserving decisions and raw responses. There were no request failures or retries. The supplemental threshold analysis is explicitly post hoc and does not replace the primary aggregation rule.
 
+## Separate analysis tracks
+
+- **N=200 primary:** 50 supported /150 unsupported; frozen labels and aggregation.
+- **N=175 scope exclusion:** 50 /125; remove all 25 original scope examples.
+- **N=176 author-label sensitivity:** 48 /128; apply four author label changes and exclude 24 author-ambiguous items. Original labels remain on 150 unreviewed items.
+- **Exploratory k-of-6:** original N=200 labels and recorded C/D outputs; thresholds do not replace the frozen k=6 primary rule.
+
+The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The three controls relabeled unsupported satisfy the specified relative-change arithmetic. Read the [mathematical checks](human_adjudication/results/disputed_relative_arithmetic.json) and [limitations/AI assistance disclosure](human_adjudication/LIMITATIONS_AND_ASSISTANCE.md). The released 50 final verdicts, justifications and calculation notes are exact; private application state and incidental save metadata are excluded.
+
 ## Validate and reproduce
 
 Read-only checks from this repository root:
 
 ```bash
 python3 phase1/validate_benchmark.py
-python3 phase2/scripts/validate_outputs.py
 python3 verify_repository.py
+python3 -B human_adjudication/analyze.py --check
 ```
 
 To recompute the supplemental scientific checks from recorded data:
@@ -75,6 +86,6 @@ The recorded experiment is fully checkpointed. A new replication needs a separat
 
 ## Snapshot and leakage check
 
-Tag `iconi-2026-experiment-v1.0` identifies this artifact release. Run `./scan_sensitive_data.sh --include-ignored --json /private/tmp/iconi-leakage-scan.json` before sharing. The offline scanner reports locations without displaying matched values. Exit codes: 0 no findings, 1 review findings, 2 incomplete checks. It is a heuristic check, not proof that all sensitive data is absent.
+Tag `iconi-2026-experiment-v1.0` remains the unchanged original artifact release. `iconi-2026-experiment-v1.1` adds the separate human-adjudication package. See [PUBLICATION_READINESS_HANDOFF.md](PUBLICATION_READINESS_HANDOFF.md) and [REPRODUCING.md](REPRODUCING.md). Run `./scan_sensitive_data.sh --include-ignored --json /private/tmp/iconi-leakage-scan.json` before sharing. The offline scanner reports locations without displaying matched values. Exit codes: 0 no findings, 1 review findings, 2 incomplete checks. It is a heuristic check, not proof that all sensitive data is absent.
 
 Licensing has not been selected. Manuscript preparation and editorial files are maintained separately from this experimental repository.

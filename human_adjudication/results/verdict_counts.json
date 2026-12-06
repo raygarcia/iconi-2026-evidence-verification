@@ -1,0 +1,12 @@
+{
+  "scope_distortion": {
+    "supported": 1,
+    "unsupported": 0,
+    "ambiguous": 24
+  },
+  "relative_change_supported_control": {
+    "supported": 22,
+    "unsupported": 3,
+    "ambiguous": 0
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "claim_id": "C-e0c9cdd604f0d4e8a90e07b782736429",
+    "source_id": "S030",
+    "claim": "On the tested set, Spruce-Sparse had answer accuracy approximately 3.2% higher relative to Thyme-Sparse (relative change rounded to one decimal place).",
+    "author_verdict": "unsupported",
+    "justification": "Looks like the numbers are transposed.  The text says \"74.8% answer accuracy, compared with 72.5% for Thyme-Sparse. The paired effect was 2.3 percentage points in favor of Spruce-Sparse\"",
+    "model_value_percent": "74.8",
+    "baseline_percent": "72.5",
+    "absolute_difference_percentage_points": "2.3",
+    "relative_change_percent": "3.172413793103448275862068966",
+    "rounded_relative_change_percent": "3.2",
+    "stated_relative_change_percent": "3.2",
+    "matches_specified_relative_arithmetic": true,
+    "human_verdict_unchanged": true
+  },
+  {
+    "claim_id": "C-3a8ec5a7d3395ad3c6809b4216d7e38f",
+    "source_id": "S010",
+    "claim": "On the tested set, Spruce-Reason had answer accuracy approximately 4.8% higher relative to Thyme-Reason (relative change rounded to one decimal place).",
+    "author_verdict": "unsupported",
+    "justification": "79.2%-75.6% = 3.6%",
+    "model_value_percent": "79.2",
+    "baseline_percent": "75.6",
+    "absolute_difference_percentage_points": "3.6",
+    "relative_change_percent": "4.761904761904761904761904762",
+    "rounded_relative_change_percent": "4.8",
+    "stated_relative_change_percent": "4.8",
+    "matches_specified_relative_arithmetic": true,
+    "human_verdict_unchanged": true
+  },
+  {
+    "claim_id": "C-450110caed960daa349b337d55950252",
+    "source_id": "S032",
+    "claim": "On the tested set, Cedar-Adapt had answer accuracy approximately 3.9% higher relative to Dune-Adapt (relative change rounded to one decimal place).",
+    "author_verdict": "unsupported",
+    "justification": "Cedar-Adapt recorded 71.6% answer accuracy, compared with 68.9% for Dune-Adapt --> not 3.9%",
+    "model_value_percent": "71.6",
+    "baseline_percent": "68.9",
+    "absolute_difference_percentage_points": "2.7",
+    "relative_change_percent": "3.918722786647314949201741655",
+    "rounded_relative_change_percent": "3.9",
+    "stated_relative_change_percent": "3.9",
+    "matches_specified_relative_arithmetic": true,
+    "human_verdict_unchanged": true
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "checks_passed": true,
+  "human_judgments": 50,
+  "canonical_judgments_verified": true,
+  "original_experiment_inputs_unchanged": true,
+  "raw_response_and_prediction_archive_agree": true,
+  "secondary_n": 176,
+  "secondary_supported": 48,
+  "secondary_unsupported": 128,
+  "new_inference_calls": 0,
+  "interpretation": "Author-label sensitivity; not independently validated corrected ground truth."
+}

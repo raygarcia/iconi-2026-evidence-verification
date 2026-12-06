@@ -1,15 +1,31 @@
 {
   "kind": "experimental artifact snapshot",
-  "not_published": true,
   "scientific_results_modified": false,
   "sha256": {
     ".gitattributes": "70005eced6a05db411361abf041514eaa1605adffb8ec34e8bb6e6a1b564e21a",
     ".gitignore": "cf7292ae15884bac23ede50407d82a4ceabd79df3191e407cce74e5cc1263792",
     "ANONYMIZATION.md": "08aa7af179ebf379a5886bbd025872a839d7ee3d604f454ec68818af526a7ff5",
     "COPY_MANIFEST.json": "218a2ba23f3a97344f2e914c5efe664a8c47719864093a46e494c4dc4dce41af",
-    "README.md": "8fad088eed63d8ceab78c39921591b59c4c9315d5c1b865c3444cd93fbea5abf",
+    "PUBLICATION_READINESS_HANDOFF.md": "69b0949d8818be479dd70d2251fc53d469e7ff1c6adece85e708a2989a6ffc7e",
+    "README.md": "7b5e44b40468f286baf23076e99a8ac3d49ed10f54c448df5be36e3c30715ab6",
+    "REPRODUCING.md": "cec35b29ac3b3587c9d16ec2f581c68c74f2f94583aafcb813ae8396cbfeae64",
     "anonymization_validation.json": "ca3be55c88ea347934ada6f3f5ee3ea44056a7e44e5b4985bfd83318ed1a4f93",
     "hosts.example.json": "877b7e7ea7839df213643c2e8faf67df4d40c041a95d0881cc577ea9153fafbc",
+    "human_adjudication/AUTHOR_ADJUDICATION_HANDOFF.md": "d490505eb2d11f3b5ea4b40201bd37dd2ef4fe68dbf9f207d319a6df72839637",
+    "human_adjudication/LIMITATIONS_AND_ASSISTANCE.md": "1dc79a74f05dbb72dcad2355d717abf97bf8f0f4240400f9deaad2f6646a7333",
+    "human_adjudication/METHODOLOGY.md": "77153b2717f69f58d36a2bfea89c96ceaff5a6007df5796c9febc90d08db1eae",
+    "human_adjudication/PUBLICATION_VALIDATION.json": "bd627f668ffe060d22ff408eaf7268c62899c4fe2946c261967d87413de91158",
+    "human_adjudication/analyze.py": "b894f612449f7d7c78e48b911f973338364bec643fb5f9d68b604291bdd10d41",
+    "human_adjudication/judgments.jsonl": "34f567d1e59638c6207dc0dd30fa6ec78bfc8f641b76f9b29c2ff68166429bd1",
+    "human_adjudication/preserved_experiment_hashes.json": "1daccede65f1e8ac147e8867a0ef4e7218f97c8187c43cb170b166c4f9e6d8cf",
+    "human_adjudication/results/ambiguous_exclusions.json": "5fb42cb59af2864ea322b0bb3b520c7bad821192a40c31444f9ed060e141382c",
+    "human_adjudication/results/confirmed_supported_rejections.json": "a543603a2a53b3ad1746626ec6a058b8685682077ec3d221d4da06ebda5fe1b1",
+    "human_adjudication/results/disputed_relative_arithmetic.json": "7acb4608ba77188066adca6ddd5edcc82ea2539190f6624ca3e5e3b0128fc641",
+    "human_adjudication/results/label_changes.json": "bf0c7c51edaf1df09b2c0291db021265a853eda26d9f655cb0157f697db12f15",
+    "human_adjudication/results/performance.json": "57aa1beb3276a37daa06ae5efb61ee9b9d0e5fedc1be5758f0d34b085bc331fd",
+    "human_adjudication/results/validation.json": "ede1335736458992f9c46c19ed00d5fd0c429b31059a9265f7e4cd19f1e271a9",
+    "human_adjudication/results/verdict_counts.json": "416382f1545561a89a89f7e79596c54283e088002f766d459f83a67d7b93858d",
+    "human_adjudication/sealed_content_attestation.json": "b5e65d12ccdf9000207e040351b98a926b7fd1460d9151071a331473ec8bec18",
     "phase1/DATASET_CARD.md": "568418c28623b8af566c71de984f05a475ec1a6b274ddf8062324a406871a9f8",
     "phase1/benchmark.jsonl": "db52539076c21903bb3a1757f52eb0dc27b7d3d602270d7ad1949ae3c250c63c",
     "phase1/dataset_summary.csv": "1ab7a286558f4710f28acbb38325d3f5b392f412b966736884038345b93936af",
@@ -112,5 +128,7 @@
     "verify_repository.py": "8da060fc1ed720a129d41974893332ec151dc6b1afd181476a5592edcd0e5038"
   },
   "visibility": "private",
-  "hardware_metadata_anonymized": true
+  "hardware_metadata_anonymized": true,
+  "release": "iconi-2026-experiment-v1.1",
+  "publication_status_at_preparation": "private_pending_author_approval"
 }

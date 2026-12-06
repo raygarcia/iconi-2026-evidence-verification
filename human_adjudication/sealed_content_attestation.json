@@ -1,0 +1,25 @@
+{
+  "review_type": "post_hoc_single_author_adjudication_with_item_level_masking",
+  "adjudicator": "author_1",
+  "items": 50,
+  "seed": 20261206,
+  "display_policy": "mask-identifiers",
+  "sealed_date_utc": "2026-12-06",
+  "review_status": "sealed",
+  "audit_events": 66,
+  "revisions_beyond_first_save": 16,
+  "distinct_items_with_revisions": 13,
+  "source_export_sha256": "51d568772212a78e8e05b34202d45a0a4af72c3a9172a68a445f7cff3e199ea9",
+  "canonical_judgment_content_sha256": "2551211a65545b14c79cf9a96a2e50d19bedb61682c7c47e72e5b1f6bb6ee3c7",
+  "original_frozen_input_sha256": {
+    "phase1/sources.jsonl": "a1a404268af398978d195917aa0c831bb05c483e7e45b35618cb2651e7b16101",
+    "phase1/benchmark.jsonl": "db52539076c21903bb3a1757f52eb0dc27b7d3d602270d7ad1949ae3c250c63c",
+    "phase1/ground_truth.jsonl": "7484fd2f43010095bef3abd6d37348417693b3d44c37ddec4be927502c5618a8",
+    "phase2/responses.jsonl": "ac5e544e2de3b5a03c667ba8b5908cad22b7c37029e27399bc997a2a1a076d7b",
+    "phase2/scientific_protocol.json": "46f96772de55fa9f10ffc455b41517f5feb929a389f47f868612d6e38a8ea8eb",
+    "phase2/review/blinded_review.jsonl": "c15786c704263243f75725853b4d7afbf33be834bd624f5133c9a12114c91124",
+    "phase2/review/ambiguity_flags.jsonl": "83969e8d61075aa3f9da7629a786f91871dcd5db9159cc5d5deaf8be77af6c80"
+  },
+  "export_policy": "Final verdicts, justifications and calculation notes are exact. Session state, review tokens, per-item save timestamps and application storage paths are excluded. Original sealed exports remain locally preserved.",
+  "seal_limit": "Application-level snapshot; no digital signature or trusted external timestamp."
+}

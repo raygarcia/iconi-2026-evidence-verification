@@ -1,0 +1,99 @@
+[
+  {
+    "architecture": "A",
+    "n": 22,
+    "rejected": 15,
+    "accepted": 7,
+    "rejection_rate": 0.6818181818181818,
+    "rejected_claim_ids": [
+      "C-aeffb600a7ee677b8e632e84d27581af",
+      "C-8e1930fbcca10d1661b83f47031469f7",
+      "C-e2235e50017e031e979bdad944c49a2a",
+      "C-f376fcddda593df88aa46f906a0071e4",
+      "C-34303438ef8823b3156cb93d811d83b4",
+      "C-eafb771b30d5f75392d2061ce0784fb0",
+      "C-2aa81c76f213e3eb7af2c83461190dd0",
+      "C-0a64b44e588c7497fa88743928d34437",
+      "C-acb833c37ef211c5c6eac9c53a9892d8",
+      "C-3518b3cc639dc78b3e06135fcb1b6a02",
+      "C-30b6c6c278d50e2e8934f7a7edc076ab",
+      "C-dfdc2e6d2292bbec162dcba34c2ca40c",
+      "C-b5364a38b0ceebdb76261c487a963b4c",
+      "C-969d55343fa7a539f49d0bbc48f834f0",
+      "C-0ecaed9b687c66bb7d23c9cf5a2c75d1"
+    ]
+  },
+  {
+    "architecture": "B",
+    "n": 22,
+    "rejected": 14,
+    "accepted": 8,
+    "rejection_rate": 0.6363636363636364,
+    "rejected_claim_ids": [
+      "C-aeffb600a7ee677b8e632e84d27581af",
+      "C-8e1930fbcca10d1661b83f47031469f7",
+      "C-e2235e50017e031e979bdad944c49a2a",
+      "C-f376fcddda593df88aa46f906a0071e4",
+      "C-34303438ef8823b3156cb93d811d83b4",
+      "C-eafb771b30d5f75392d2061ce0784fb0",
+      "C-2aa81c76f213e3eb7af2c83461190dd0",
+      "C-0a64b44e588c7497fa88743928d34437",
+      "C-acb833c37ef211c5c6eac9c53a9892d8",
+      "C-3518b3cc639dc78b3e06135fcb1b6a02",
+      "C-30b6c6c278d50e2e8934f7a7edc076ab",
+      "C-dfdc2e6d2292bbec162dcba34c2ca40c",
+      "C-b5364a38b0ceebdb76261c487a963b4c",
+      "C-0ecaed9b687c66bb7d23c9cf5a2c75d1"
+    ]
+  },
+  {
+    "architecture": "C",
+    "n": 22,
+    "rejected": 17,
+    "accepted": 5,
+    "rejection_rate": 0.7727272727272727,
+    "rejected_claim_ids": [
+      "C-aeffb600a7ee677b8e632e84d27581af",
+      "C-8e1930fbcca10d1661b83f47031469f7",
+      "C-e2235e50017e031e979bdad944c49a2a",
+      "C-f376fcddda593df88aa46f906a0071e4",
+      "C-34303438ef8823b3156cb93d811d83b4",
+      "C-eafb771b30d5f75392d2061ce0784fb0",
+      "C-2aa81c76f213e3eb7af2c83461190dd0",
+      "C-0a64b44e588c7497fa88743928d34437",
+      "C-acb833c37ef211c5c6eac9c53a9892d8",
+      "C-3518b3cc639dc78b3e06135fcb1b6a02",
+      "C-a7c20ea8ed7705d74918ad24778d6f46",
+      "C-30b6c6c278d50e2e8934f7a7edc076ab",
+      "C-dfdc2e6d2292bbec162dcba34c2ca40c",
+      "C-b5364a38b0ceebdb76261c487a963b4c",
+      "C-07eb35f61f958bc8cfc077c688889047",
+      "C-969d55343fa7a539f49d0bbc48f834f0",
+      "C-0ecaed9b687c66bb7d23c9cf5a2c75d1"
+    ]
+  },
+  {
+    "architecture": "D",
+    "n": 22,
+    "rejected": 15,
+    "accepted": 7,
+    "rejection_rate": 0.6818181818181818,
+    "rejected_claim_ids": [
+      "C-aeffb600a7ee677b8e632e84d27581af",
+      "C-8e1930fbcca10d1661b83f47031469f7",
+      "C-e2235e50017e031e979bdad944c49a2a",
+      "C-f376fcddda593df88aa46f906a0071e4",
+      "C-34303438ef8823b3156cb93d811d83b4",
+      "C-eafb771b30d5f75392d2061ce0784fb0",
+      "C-2aa81c76f213e3eb7af2c83461190dd0",
+      "C-0a64b44e588c7497fa88743928d34437",
+      "C-acb833c37ef211c5c6eac9c53a9892d8",
+      "C-3518b3cc639dc78b3e06135fcb1b6a02",
+      "C-30b6c6c278d50e2e8934f7a7edc076ab",
+      "C-dfdc2e6d2292bbec162dcba34c2ca40c",
+      "C-b5364a38b0ceebdb76261c487a963b4c",
+      "C-969d55343fa7a539f49d0bbc48f834f0",
+      "C-0ecaed9b687c66bb7d23c9cf5a2c75d1"
+    ]
+  }
+]

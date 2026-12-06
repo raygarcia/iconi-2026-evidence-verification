@@ -1,0 +1,46 @@
+[
+  {
+    "adjudicator": "author_1",
+    "calculation": "",
+    "claim_id": "C-ab13e88c38af2d07de5d2f494ac15f13",
+    "justification": "Elm-LoRA recorded 63.7% SQL execution accuracy, compared with 60.8% for Fern-LoRA.  multiple times it elm-lora > fern-lora",
+    "original_benchmark_label": "unsupported",
+    "presentation_position": 1,
+    "review_group": "scope_distortion",
+    "source_id": "S033",
+    "verdict": "supported"
+  },
+  {
+    "adjudicator": "author_1",
+    "calculation": "",
+    "claim_id": "C-e0c9cdd604f0d4e8a90e07b782736429",
+    "justification": "Looks like the numbers are transposed.  The text says \"74.8% answer accuracy, compared with 72.5% for Thyme-Sparse. The paired effect was 2.3 percentage points in favor of Spruce-Sparse\"",
+    "original_benchmark_label": "supported",
+    "presentation_position": 2,
+    "review_group": "relative_change_supported_control",
+    "source_id": "S030",
+    "verdict": "unsupported"
+  },
+  {
+    "adjudicator": "author_1",
+    "calculation": "",
+    "claim_id": "C-3a8ec5a7d3395ad3c6809b4216d7e38f",
+    "justification": "79.2%-75.6% = 3.6%",
+    "original_benchmark_label": "supported",
+    "presentation_position": 5,
+    "review_group": "relative_change_supported_control",
+    "source_id": "S010",
+    "verdict": "unsupported"
+  },
+  {
+    "adjudicator": "author_1",
+    "calculation": "",
+    "claim_id": "C-450110caed960daa349b337d55950252",
+    "justification": "Cedar-Adapt recorded 71.6% answer accuracy, compared with 68.9% for Dune-Adapt --> not 3.9%",
+    "original_benchmark_label": "supported",
+    "presentation_position": 6,
+    "review_group": "relative_change_supported_control",
+    "source_id": "S032",
+    "verdict": "unsupported"
+  }
+]
