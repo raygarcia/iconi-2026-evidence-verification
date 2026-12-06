@@ -44,10 +44,11 @@ Strict JSON/schema checks passed for 2,675 responses. The frozen deterministic e
 
 ## Separate analysis tracks
 
-- **N=200 primary:** 50 supported /150 unsupported; frozen labels and aggregation.
-- **N=175 scope exclusion:** 50 /125; remove all 25 original scope examples.
-- **N=176 current author-label sensitivity:** 51 /125 after a separately recorded post-review correction; restore three supported relative controls, retain one supported scope verdict and exclude 24 author-ambiguous items. Original labels remain on 150 unreviewed items. The historical sealed-label calculation (48 /128) is preserved separately.
-- **Exploratory k-of-6:** original N=200 labels and recorded C/D outputs; thresholds do not replace the frozen k=6 primary rule.
+- **Track 1 — N=200 primary:** 50 supported /150 unsupported; frozen labels and aggregation.
+- **Track 2 — N=175 scope exclusion:** 50 /125; remove all 25 original scope examples.
+- **Track 3 — historical sealed author-label sensitivity:** N=176, 48 /128; the four-label-change calculation remains unchanged under `human_adjudication/results/`. It is not corrected ground truth.
+- **Track 4 — exploratory k-of-6:** original N=200 labels and recorded C/D outputs; thresholds do not replace the frozen k=6 primary rule.
+- **Track 5 — post-review author correction:** N=176, 51 /125; restore three supported relative controls, retain the S033 supported verdict and exclude 24 ambiguous scope items. Original labels remain on 150 unreviewed items.
 
 The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The author separately accepted the relative-change arithmetic and restored supported labels for three controls without editing the sealed judgments. See the [post-review correction](human_adjudication/post_review_author_correction.json) and [current sensitivity results](human_adjudication/post_review_results/performance.json). Read the [mathematical checks](human_adjudication/results/disputed_relative_arithmetic.json) and [limitations/AI assistance disclosure](human_adjudication/LIMITATIONS_AND_ASSISTANCE.md). The released 50 final verdicts, justifications and calculation notes are exact; private application state and incidental save metadata are excluded.
 
@@ -60,6 +61,7 @@ python3 phase1/validate_benchmark.py
 python3 verify_repository.py
 python3 -B human_adjudication/analyze.py --check
 python3 -B human_adjudication/analyze_post_review_correction.py --check
+python3 -B human_adjudication/assess_scope_construction.py
 ```
 
 To recompute the supplemental scientific checks from recorded data:
@@ -87,6 +89,6 @@ The recorded experiment is fully checkpointed. A new replication needs a separat
 
 ## Snapshot and leakage check
 
-Tag `iconi-2026-experiment-v1.0` remains the unchanged original artifact release. `iconi-2026-experiment-v1.1` adds the separate human-adjudication package. See [PUBLICATION_READINESS_HANDOFF.md](PUBLICATION_READINESS_HANDOFF.md) and [REPRODUCING.md](REPRODUCING.md). Run `./scan_sensitive_data.sh --include-ignored --json /private/tmp/iconi-leakage-scan.json` before sharing. The offline scanner reports locations without displaying matched values. Exit codes: 0 no findings, 1 review findings, 2 incomplete checks. It is a heuristic check, not proof that all sensitive data is absent.
+Tag `iconi-2026-experiment-v1.0` preserves the original artifact release. `iconi-2026-experiment-v1.1` preserves the sealed author-adjudication package and its historical four-label-change sensitivity. `iconi-2026-experiment-v1.2` adds the separate post-review correction, fifth analysis track and [S033 construction assessment](human_adjudication/S033_CONSTRUCTION_ASSESSMENT.md). See [PUBLICATION_READINESS_HANDOFF.md](PUBLICATION_READINESS_HANDOFF.md) and [REPRODUCING.md](REPRODUCING.md). Run `./scan_sensitive_data.sh --include-ignored --json /private/tmp/iconi-leakage-scan.json` before sharing. The offline scanner reports locations without displaying matched values. Exit codes: 0 no findings, 1 review findings, 2 incomplete checks. It is a heuristic check, not proof that all sensitive data is absent.
 
 Licensing has not been selected. Manuscript preparation and editorial files are maintained separately from this experimental repository.

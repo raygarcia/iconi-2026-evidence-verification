@@ -1,11 +1,11 @@
 {
-  "prepared_release": "iconi-2026-experiment-v1.1",
+  "prepared_release": "iconi-2026-experiment-v1.2",
   "preserved_original_release": "iconi-2026-experiment-v1.0",
   "preserved_v1_files_excluding_mutable_readme_manifest": 106,
   "sealed_private_files_unchanged": 5,
   "public_judgments_exactly_match_sealed_content": 50,
   "private_state_distributed": false,
-  "clean_copy_reproduction_commands_passed": 5,
+  "clean_copy_reproduction_commands_passed": 8,
   "derived_results_regenerated_byte_identical": 7,
   "leakage_findings": 0,
   "incomplete_leakage_checks": 0,
@@ -23,5 +23,20 @@
   },
   "historical_sealed_label_results_preserved": true,
   "fatigue_or_human_arithmetic_performance_analyzed": false,
-  "post_review_files_regenerated_byte_identical": 4
+  "post_review_files_regenerated_byte_identical": 4,
+  "preserved_original_releases": [
+    "iconi-2026-experiment-v1.0",
+    "iconi-2026-experiment-v1.1"
+  ],
+  "S033_construction_comparison": {
+    "scope_items": 25,
+    "same_operator": 25,
+    "same_sampling_restriction": 25,
+    "material_scope_operator_difference_identified": false,
+    "sealed_verdict_preserved": true
+  },
+  "historical_results_regenerated_byte_identical": 7,
+  "current_post_review_results_regenerated_byte_identical": 4,
+  "S033_assessment_reproduced": true,
+  "v11_preservation_note": "Accepted tag object, source commit, notes and seven assets unchanged/restored. GitHub administrative updated_at changed during a transient private tag restoration; no release artifact changed."
 }

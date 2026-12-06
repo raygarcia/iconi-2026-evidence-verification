@@ -1,6 +1,6 @@
 # Reproducing the released analyses
 
-Run from the repository root after cloning or extracting the tagged source archive. v1.0 preserves the original experiment artifact release. v1.1 adds the separate author-adjudication package. Neither release implies independent validation of the revised author labels.
+Run from the repository root after cloning or extracting the tagged source archive. v1.0 preserves the original experiment artifact release. v1.1 preserves the sealed author-adjudication package and historical sensitivity. v1.2 adds the separate post-review correction and fifth track. These releases do not imply independent validation of author labels.
 
 ## Verify the snapshot and scientific inputs
 
@@ -11,18 +11,20 @@ python3 verify_repository.py
 python3 phase1/validate_benchmark.py
 python3 -B human_adjudication/analyze.py --check
 python3 -B human_adjudication/analyze_post_review_correction.py --check
+python3 -B human_adjudication/assess_scope_construction.py
 ```
 
 The original validator regenerates the synthetic benchmark in a temporary directory for byte-level comparison, not by calling an LLM. `verify_repository.py` checks the current snapshot hashes. The archived phase-2 validator recomputes decisions and checks the protocol but writes `phase2/VALIDATION_REPORT.json`; run it only in a separate working copy. The author-analysis script additionally checks canonical judgment content, original input hashes and the original per-item prediction archive.
 
-## Four separate analysis tracks
+## Five separate analysis tracks
 
 | Analysis | N | Supported / unsupported | Labels and decisions | Reproduction / saved result |
 |---|---:|---:|---|---|
-| Frozen primary experiment | 200 | 50 / 150 | Original labels; A/B single response, C/D AND of six pass booleans | `phase2/metrics/aggregate_metrics.csv`; `human_adjudication/results/performance.json` |
-| Scope-exclusion sensitivity | 175 | 50 / 125 | Exclude all 25 original scope items; retain original labels | `phase2/metrics/sensitivity_excluding_review_flags.csv`; `human_adjudication/results/performance.json` |
-| Current author-label sensitivity | 176 | 51 / 125 | Separate post-review correction restores three relative controls to supported; retain one scope reversal; exclude 24 ambiguous items | `human_adjudication/analyze_post_review_correction.py`; `human_adjudication/post_review_results/performance.json` |
-| Exploratory aggregation thresholds | 200 | 50 / 150 | Original labels, same recorded C/D outputs; accept at k=1–6 true passes; primary remains k=6 | `scientific_validation/analyze_recorded_data.py`; `scientific_validation/exploratory_k_of_6.json` |
+| 1. Frozen primary experiment | 200 | 50 / 150 | Original labels; A/B single response, C/D AND of six pass booleans | `phase2/metrics/aggregate_metrics.csv`; `human_adjudication/results/performance.json` |
+| 2. Scope-exclusion sensitivity | 175 | 50 / 125 | Exclude all 25 original scope items; retain original labels | `phase2/metrics/sensitivity_excluding_review_flags.csv`; `human_adjudication/results/performance.json` |
+| 3. Historical sealed author-label sensitivity | 176 | 48 / 128 | Preserve the four-label-change calculation; not corrected ground truth | `human_adjudication/analyze.py`; `human_adjudication/results/performance.json` |
+| 4. Exploratory aggregation thresholds | 200 | 50 / 150 | Original labels, same recorded C/D outputs; accept at k=1–6 true passes; primary remains k=6 | `scientific_validation/analyze_recorded_data.py`; `scientific_validation/exploratory_k_of_6.json` |
+| 5. Post-review author-correction sensitivity | 176 | 51 / 125 | Separate correction restores three relative controls; retain S033 supported; exclude 24 ambiguous scope items | `human_adjudication/analyze_post_review_correction.py`; `human_adjudication/post_review_results/performance.json` |
 
 The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The three relative-control labels were restored to supported by an explicit post-review author correction after arithmetic verification. Original labels, sealed judgments and the earlier 48/128 sealed-label calculation remain preserved. The correction is an overlay, not an edited judgment.
 
@@ -59,3 +61,7 @@ The last command uses only the standard library and recomputes supplemental scie
 `phase2/REPRODUCTION.md` is archived unchanged and contains historical workstation commands and original workspace-relative paths. The commands above are the portable release instructions. The original semantic-review script and reports are also preserved verbatim: their “independent assistant adjudication” terminology refers operationally to assistant-authored template/source/arithmetic checks, not independent per-item model or human semantic validation.
 
 No new inference is needed to reproduce any published analysis here. A genuinely new inference replication requires model weights, separately configured GPU/SSH hosts, explicit local UUID mappings and a new output copy with an empty checkpoint. Never remove the archived observations to force the runner to resubmit them. Model weights, private application state and credentials are not distributed.
+
+## S033 construction comparison
+
+`python3 -B human_adjudication/assess_scope_construction.py` verifies the recorded 25-item operator comparison. Use `--output /tmp/iconi-S033-assessment.json` to regenerate its JSON outside the repository. This is a construction check, not a new human adjudication or inference experiment. S033's supported sealed verdict is unchanged; all 25 use the same scope operator and test-set restriction. See `human_adjudication/S033_CONSTRUCTION_ASSESSMENT.md`.
