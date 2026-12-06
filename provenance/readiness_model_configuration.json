@@ -1,0 +1,179 @@
+{
+  "api_chat_template": "{{ .Prompt }}",
+  "api_chat_template_matches": true,
+  "api_chat_template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+  "backend_metadata_interpretation_differences": {
+    "qwen35.attention.head_count_kv": {
+      "rig2": null,
+      "rig3": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    "qwen35.mrope_sections": {
+      "rig2": null,
+      "rig3": [
+        11,
+        11,
+        10
+      ]
+    },
+    "qwen35.rope.dimension_sections": {
+      "rig2": null,
+      "rig3": [
+        11,
+        11,
+        10
+      ]
+    },
+    "qwen35.rope.mrope_section": {
+      "rig2": null,
+      "rig3": [
+        11,
+        11,
+        10
+      ]
+    },
+    "qwen35.vision.image_mean": {
+      "rig2": null,
+      "rig3": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "qwen35.vision.image_std": {
+      "rig2": null,
+      "rig3": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "tokenizer.ggml.eos_token_ids": {
+      "rig2": null,
+      "rig3": [
+        248046,
+        248044
+      ]
+    },
+    "tokenizer.ggml.merges": {
+      "rig2": null,
+      "rig3": []
+    },
+    "tokenizer.ggml.scores": {
+      "rig2": null,
+      "rig3": []
+    },
+    "tokenizer.ggml.token_type": {
+      "rig2": null,
+      "rig3": []
+    },
+    "tokenizer.ggml.tokens": {
+      "rig2": null,
+      "rig3": []
+    }
+  },
+  "backend_versions": {
+    "rig2": "0.30.10",
+    "rig3": "0.34.4"
+  },
+  "context_length": 4096,
+  "cpu_threads_per_worker": 2,
+  "flash_attention": false,
+  "gpu_backend": "CUDA only; Vulkan disabled",
+  "kv_cache_type": "f16",
+  "manifest_sha256": "7653528ba5cba4dd8e19da24aaddc7f4d0b5ecd93571c0825dfd4137958ec06e",
+  "max_generated_tokens": 80,
+  "model": "qwen3.5:27b",
+  "model_blob_bytes": 17420420832,
+  "model_blob_sha256": "d4b8b4f4c350f5d322dc8235175eeae02d32c6f3fd70bdb9ea481e3abb7d7fc4",
+  "presence_penalty": 0.0,
+  "prompt_scope": "development only; architectural instructions recorded in scripts/readiness.py; no scientific prompts executed",
+  "quantization": "Q4_K_M",
+  "repeat_penalty": 1.0,
+  "residency": "persistent; first assessment retention extended by maintenance helper; reproduction script uses keep_alive=-1",
+  "response_encoding_policy": {
+    "only_recovery": "escape literal control characters within JSON strings, then reparse and validate schema",
+    "other_malformed_syntax": "reject",
+    "preserve_raw_response": true,
+    "preserve_strict_failure_flag": true,
+    "same_policy_for_all_architectures": true,
+    "scientific_protocol_author_approval": "pending",
+    "strict_first": true
+  },
+  "response_schema": {
+    "reason": "string",
+    "supported": "boolean"
+  },
+  "scientific_benchmark_executed": false,
+  "seed": 20261205,
+  "temperature": 0,
+  "think": false,
+  "tokenizer": "embedded in byte-identical GGUF model",
+  "top_k": 20,
+  "top_p": 1.0,
+  "weight_bytes_verified_on_both_hosts": true
+}

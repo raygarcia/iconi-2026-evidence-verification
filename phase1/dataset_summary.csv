@@ -1,0 +1,7 @@
+subject_area,sources,supported,numerical_distortion,causal_distortion,scope_distortion,attribution_error,contradiction,unsupported_inference,total_items,author_review_pending
+llm_accuracy_reasoning,10,10,5,5,5,5,5,5,40,40
+gpu_inference_performance,10,10,5,5,5,5,5,5,40,40
+quantization_compression,10,10,5,5,5,5,5,5,40,40
+finetuning_lora,10,10,5,5,5,5,5,5,40,40
+multimodal_generative_ai,10,10,5,5,5,5,5,5,40,40
+ALL,50,50,25,25,25,25,25,25,200,200

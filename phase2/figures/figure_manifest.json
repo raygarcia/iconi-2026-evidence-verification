@@ -1,0 +1,15 @@
+{
+  "formats": [
+    "PDF vector with embedded fonts",
+    "SVG editable text",
+    "PNG 450 dpi"
+  ],
+  "figures": [
+    "fig1_overall_accuracy",
+    "fig2_fault_specific_performance",
+    "fig3_paired_comparisons",
+    "fig4_computational_expenditure",
+    "figS1_specialist_rejections"
+  ],
+  "source": "Frozen Phase 2 outputs; no extra inference calls"
+}

@@ -1,0 +1,16 @@
+{
+  "automatic_scientific_retries": 0,
+  "checkpoint_prior": 0,
+  "completed": 2800,
+  "controller_finished_unix": 1796529439.738553,
+  "controller_started_unix": 1796527114.66323,
+  "new_requests_completed": 2800,
+  "new_requests_planned": 2800,
+  "protocol_sha256": "46f96772de55fa9f10ffc455b41517f5feb929a389f47f868612d6e38a8ea8eb",
+  "remote_manager_sha256": "c6b2df473bf2451e01af4eb200d0ae53b4d8c556fe4bb1b1c0f458ab6a239b9a",
+  "runner_sha256": "ac13f5f1f73132d7d5bab31fef4e99f0c95cb52524734e1ce251ca39c5de29d2",
+  "scientific_finished_unix": 1796529438.796559,
+  "scientific_started_unix": 1796527234.3439932,
+  "task_manifest_sha256": "9a29a27230ec23700f0f12d22f378ffa3552753dfafd281e07a4e522658811a7",
+  "worker_count": 13
+}

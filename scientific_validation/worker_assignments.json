@@ -1,0 +1,418 @@
+[
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu0",
+    "gpu_alias": "GPU-ANON-13",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 10
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu1",
+    "gpu_alias": "GPU-ANON-10",
+    "gpu_type": "NVIDIA A100-PCIE-40GB",
+    "backend_version": "0.30.10",
+    "calls": 65
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu2",
+    "gpu_alias": "GPU-ANON-11",
+    "gpu_type": "Tesla PG500-216",
+    "backend_version": "0.30.10",
+    "calls": 53
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu3",
+    "gpu_alias": "GPU-ANON-05",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 6
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu4",
+    "gpu_alias": "GPU-ANON-01",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 7
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu5",
+    "gpu_alias": "GPU-ANON-03",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 5
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig2-gpu6",
+    "gpu_alias": "GPU-ANON-12",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 10
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig3-gpu0",
+    "gpu_alias": "GPU-ANON-06",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 5
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig3-gpu1",
+    "gpu_alias": "GPU-ANON-04",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 6
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig3-gpu2",
+    "gpu_alias": "GPU-ANON-09",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 9
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig3-gpu3",
+    "gpu_alias": "GPU-ANON-02",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 7
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig3-gpu4",
+    "gpu_alias": "GPU-ANON-08",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 8
+  },
+  {
+    "architecture": "A",
+    "worker_id": "rig3-gpu5",
+    "gpu_alias": "GPU-ANON-07",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 9
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu0",
+    "gpu_alias": "GPU-ANON-13",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 10
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu1",
+    "gpu_alias": "GPU-ANON-10",
+    "gpu_type": "NVIDIA A100-PCIE-40GB",
+    "backend_version": "0.30.10",
+    "calls": 49
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu2",
+    "gpu_alias": "GPU-ANON-11",
+    "gpu_type": "Tesla PG500-216",
+    "backend_version": "0.30.10",
+    "calls": 39
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu3",
+    "gpu_alias": "GPU-ANON-05",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 16
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu4",
+    "gpu_alias": "GPU-ANON-01",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 6
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu5",
+    "gpu_alias": "GPU-ANON-03",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 11
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig2-gpu6",
+    "gpu_alias": "GPU-ANON-12",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 5
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig3-gpu0",
+    "gpu_alias": "GPU-ANON-06",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 5
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig3-gpu1",
+    "gpu_alias": "GPU-ANON-04",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 12
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig3-gpu2",
+    "gpu_alias": "GPU-ANON-09",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 11
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig3-gpu3",
+    "gpu_alias": "GPU-ANON-02",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 11
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig3-gpu4",
+    "gpu_alias": "GPU-ANON-08",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 17
+  },
+  {
+    "architecture": "B",
+    "worker_id": "rig3-gpu5",
+    "gpu_alias": "GPU-ANON-07",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 8
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu0",
+    "gpu_alias": "GPU-ANON-13",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 40
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu1",
+    "gpu_alias": "GPU-ANON-10",
+    "gpu_type": "NVIDIA A100-PCIE-40GB",
+    "backend_version": "0.30.10",
+    "calls": 387
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu2",
+    "gpu_alias": "GPU-ANON-11",
+    "gpu_type": "Tesla PG500-216",
+    "backend_version": "0.30.10",
+    "calls": 342
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu3",
+    "gpu_alias": "GPU-ANON-05",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 38
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu4",
+    "gpu_alias": "GPU-ANON-01",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 46
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu5",
+    "gpu_alias": "GPU-ANON-03",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 35
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig2-gpu6",
+    "gpu_alias": "GPU-ANON-12",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 52
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig3-gpu0",
+    "gpu_alias": "GPU-ANON-06",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 53
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig3-gpu1",
+    "gpu_alias": "GPU-ANON-04",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 45
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig3-gpu2",
+    "gpu_alias": "GPU-ANON-09",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 37
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig3-gpu3",
+    "gpu_alias": "GPU-ANON-02",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 42
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig3-gpu4",
+    "gpu_alias": "GPU-ANON-08",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 36
+  },
+  {
+    "architecture": "C",
+    "worker_id": "rig3-gpu5",
+    "gpu_alias": "GPU-ANON-07",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 47
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu0",
+    "gpu_alias": "GPU-ANON-13",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 41
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu1",
+    "gpu_alias": "GPU-ANON-10",
+    "gpu_type": "NVIDIA A100-PCIE-40GB",
+    "backend_version": "0.30.10",
+    "calls": 400
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu2",
+    "gpu_alias": "GPU-ANON-11",
+    "gpu_type": "Tesla PG500-216",
+    "backend_version": "0.30.10",
+    "calls": 317
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu3",
+    "gpu_alias": "GPU-ANON-05",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 40
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu4",
+    "gpu_alias": "GPU-ANON-01",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 40
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu5",
+    "gpu_alias": "GPU-ANON-03",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 48
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig2-gpu6",
+    "gpu_alias": "GPU-ANON-12",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.30.10",
+    "calls": 34
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig3-gpu0",
+    "gpu_alias": "GPU-ANON-06",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 42
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig3-gpu1",
+    "gpu_alias": "GPU-ANON-04",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 46
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig3-gpu2",
+    "gpu_alias": "GPU-ANON-09",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 51
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig3-gpu3",
+    "gpu_alias": "GPU-ANON-02",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 49
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig3-gpu4",
+    "gpu_alias": "GPU-ANON-08",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 51
+  },
+  {
+    "architecture": "D",
+    "worker_id": "rig3-gpu5",
+    "gpu_alias": "GPU-ANON-07",
+    "gpu_type": "NVIDIA GeForce RTX 3060",
+    "backend_version": "0.34.4",
+    "calls": 41
+  }
+]

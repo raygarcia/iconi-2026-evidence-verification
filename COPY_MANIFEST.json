@@ -1,0 +1,457 @@
+{
+  "adaptations": [
+    {
+      "description": "Configurable standalone transport adapter derived from Phase 2A SSH/RPC code; no actual network addresses or SSH identity paths. Frozen scientific runner and protocol unchanged.",
+      "path": "phase2a/scripts/readiness.py"
+    },
+    {
+      "path": "ANONYMIZATION.md",
+      "description": "Hardware identifiers consistently anonymized; process IDs and observed temporary paths removed; numerical observations and scientific content preserved."
+    }
+  ],
+  "copied_files": [
+    {
+      "repository_path": "phase1/DATASET_CARD.md",
+      "sha256": "568418c28623b8af566c71de984f05a475ec1a6b274ddf8062324a406871a9f8",
+      "source": "output/phase1/DATASET_CARD.md"
+    },
+    {
+      "repository_path": "phase1/benchmark.jsonl",
+      "sha256": "db52539076c21903bb3a1757f52eb0dc27b7d3d602270d7ad1949ae3c250c63c",
+      "source": "output/phase1/benchmark.jsonl"
+    },
+    {
+      "repository_path": "phase1/dataset_summary.csv",
+      "sha256": "1ab7a286558f4710f28acbb38325d3f5b392f412b966736884038345b93936af",
+      "source": "output/phase1/dataset_summary.csv"
+    },
+    {
+      "repository_path": "phase1/freeze_manifest.json",
+      "sha256": "51ace1fac244edebcf162c2950eea6dd238411e987e5564145aeb492a980f373",
+      "source": "output/phase1/freeze_manifest.json"
+    },
+    {
+      "repository_path": "phase1/generate_benchmark.py",
+      "sha256": "4388509035857e2caca9ae1e8c9abb508690a653026c8896bbf330a1324d3347",
+      "source": "output/phase1/generate_benchmark.py"
+    },
+    {
+      "repository_path": "phase1/ground_truth.jsonl",
+      "sha256": "7484fd2f43010095bef3abd6d37348417693b3d44c37ddec4be927502c5618a8",
+      "source": "output/phase1/ground_truth.jsonl"
+    },
+    {
+      "repository_path": "phase1/sources.jsonl",
+      "sha256": "a1a404268af398978d195917aa0c831bb05c483e7e45b35618cb2651e7b16101",
+      "source": "output/phase1/sources.jsonl"
+    },
+    {
+      "repository_path": "phase1/validate_benchmark.py",
+      "sha256": "b62a5ce0137aea385cffb866b4b76fa2e56da53c2d2765524754459ed39485e6",
+      "source": "output/phase1/validate_benchmark.py"
+    },
+    {
+      "repository_path": "phase2/metrics/aggregate_metrics.csv",
+      "sha256": "fe0f6535fa3f8f962f66fef0858d8419d73c2727ab9f458878ae220e5fa6e4df",
+      "source": "output/phase2/metrics/aggregate_metrics.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/computational_expenditure.csv",
+      "sha256": "aded9d4c6a7fa834c06ec4d63242a84839c8fbaefdbd507e17a03f1ef75d75f9",
+      "source": "output/phase2/metrics/computational_expenditure.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/fault_specific_metrics.csv",
+      "sha256": "97d40a26502d4e24be4bf19d16c790fc6ab8f968b635df058a91cc6c62b6039b",
+      "source": "output/phase2/metrics/fault_specific_metrics.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/final_results.json",
+      "sha256": "a9e9b2b225bbdb46d3991a6c92b56ffb074e4b46459954821b7d5aafa5a76abe",
+      "source": "output/phase2/metrics/final_results.json",
+      "sanitized_sha256": "d004a5ece07059c0e6d989a7a16a81563564edb2c4d36f317452ee769743c16e"
+    },
+    {
+      "repository_path": "phase2/metrics/gpu_resource_summary.csv",
+      "sha256": "735c32a4f7b84253d885feb365dbb3eca3f65c005db048a70d24852e4b9ff670",
+      "source": "output/phase2/metrics/gpu_resource_summary.csv",
+      "sanitized_sha256": "9473c752c5e3fc28f8eee2fc564853401e0130e044bfc30cb1aa36b33b814ae5"
+    },
+    {
+      "repository_path": "phase2/metrics/gpu_resource_trace.csv",
+      "sha256": "1d8639097af207fc8faca930cef63e8b00d3a1e44e9f6c079ec25d7c27380c66",
+      "source": "output/phase2/metrics/gpu_resource_trace.csv",
+      "sanitized_sha256": "1a058163c3d380c4935adbb403138a28e8435a1226c8b2aa6666cb5a8ef98b37"
+    },
+    {
+      "repository_path": "phase2/metrics/host_resource_summary.csv",
+      "sha256": "52a86fcc0afe5f318545449ab3df032cfb8c9d4f8f94952d34927d40c4246d4d",
+      "source": "output/phase2/metrics/host_resource_summary.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/interim_040.json",
+      "sha256": "f7b320b8640d8960b39a68782d90817d769894a11ef8ea32ed8c8f3fd3a26b54",
+      "source": "output/phase2/metrics/interim_040.json"
+    },
+    {
+      "repository_path": "phase2/metrics/interim_080.json",
+      "sha256": "7a409f880d9d277c374e050ab6139ef1bcf40e739e24279546407cd6232bcdff",
+      "source": "output/phase2/metrics/interim_080.json"
+    },
+    {
+      "repository_path": "phase2/metrics/interim_120.json",
+      "sha256": "f25bc2e7ea9c5a4392e025ce30f02284b0194728a494b46fad63d316424b422d",
+      "source": "output/phase2/metrics/interim_120.json"
+    },
+    {
+      "repository_path": "phase2/metrics/interim_160.json",
+      "sha256": "f641ab96719ca3f2adf95bf1741df8fa21f82c2a41de65b5097852f43a85218a",
+      "source": "output/phase2/metrics/interim_160.json"
+    },
+    {
+      "repository_path": "phase2/metrics/interim_200.json",
+      "sha256": "77a4736eabf45a3e2a059d5b926aaf5f9e68db122f4bd0e5717081834ea36352",
+      "source": "output/phase2/metrics/interim_200.json"
+    },
+    {
+      "repository_path": "phase2/metrics/item_predictions.csv",
+      "sha256": "633856432409a9129f529b03d1de1caba30890d326cc8cad1c4a93dbb3135f51",
+      "source": "output/phase2/metrics/item_predictions.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/latest_interim.json",
+      "sha256": "77a4736eabf45a3e2a059d5b926aaf5f9e68db122f4bd0e5717081834ea36352",
+      "source": "output/phase2/metrics/latest_interim.json"
+    },
+    {
+      "repository_path": "phase2/metrics/paired_comparisons.csv",
+      "sha256": "38147c316f3ab035d2c7f29d1eeb9ef47f7533853d413a8020e4f71a247e902d",
+      "source": "output/phase2/metrics/paired_comparisons.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/repeated_control_consistency.csv",
+      "sha256": "03a7dcabf0fa8127ded8e452674245da3ccdf9e826974e2e13b05516db7b36ed",
+      "source": "output/phase2/metrics/repeated_control_consistency.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/resource_totals.json",
+      "sha256": "680df505715e1a580d147ffe65071f841fb95e7def50a503cafaeb76f76dc6fe",
+      "source": "output/phase2/metrics/resource_totals.json",
+      "sanitized_sha256": "49b7b070bd18cdc46451f61b96266c6da973f9a64678e4d51a7361de4853af52"
+    },
+    {
+      "repository_path": "phase2/metrics/review_sensitivity.json",
+      "sha256": "bc7cba69b3be91a459c5b908c765c66cfd7063e49474ad91c8b33e074c4ed506",
+      "source": "output/phase2/metrics/review_sensitivity.json"
+    },
+    {
+      "repository_path": "phase2/metrics/sensitivity_excluding_review_flags.csv",
+      "sha256": "ff01b59f1c7e532d5ba78982c3dddf84efca55d6c8a979dc14420b1f89ca31f0",
+      "source": "output/phase2/metrics/sensitivity_excluding_review_flags.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/specialist_fault_matrix.csv",
+      "sha256": "9e34feacc822d732bebff2ea9beb2f7100b708ebcb09626610c6621563f54d1d",
+      "source": "output/phase2/metrics/specialist_fault_matrix.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/strict_parsing_metrics.csv",
+      "sha256": "e94676d661c48e27092ddd46803829571eaafc939578b83483d33eb712b7da25",
+      "source": "output/phase2/metrics/strict_parsing_metrics.csv"
+    },
+    {
+      "repository_path": "phase2/metrics/worker_architecture_counts.csv",
+      "sha256": "2ec36bae5092fed4e8f74387ddb1e11f3822d5337d25830b047698542bfd737f",
+      "source": "output/phase2/metrics/worker_architecture_counts.csv"
+    },
+    {
+      "repository_path": "phase2/figures/captions.json",
+      "sha256": "c5676dbe3667f8f3e9710e9bd408f2f8b05f023111b491cac1166a389bc37380",
+      "source": "output/phase2/figures/captions.json"
+    },
+    {
+      "repository_path": "phase2/figures/fig1_overall_accuracy.pdf",
+      "sha256": "a9e5c6724a64b39495c9b1bb38f50d1e55889c186adac8f9ed5323a1af512bc7",
+      "source": "output/phase2/figures/fig1_overall_accuracy.pdf"
+    },
+    {
+      "repository_path": "phase2/figures/fig1_overall_accuracy.png",
+      "sha256": "9c1ac4caf9530336c99a004b31894870eaf8dc5d0aba837a62661d0da45b692e",
+      "source": "output/phase2/figures/fig1_overall_accuracy.png"
+    },
+    {
+      "repository_path": "phase2/figures/fig1_overall_accuracy.svg",
+      "sha256": "845984b75e646f256be7f0d506d793e2d3003a1acbc89af5b8ac2490e3d65230",
+      "source": "output/phase2/figures/fig1_overall_accuracy.svg"
+    },
+    {
+      "repository_path": "phase2/figures/fig2_fault_specific_performance.pdf",
+      "sha256": "fc39d206e77432ae5fa101c7ba3694685f20e96f4906de46fef46feb91241fdb",
+      "source": "output/phase2/figures/fig2_fault_specific_performance.pdf"
+    },
+    {
+      "repository_path": "phase2/figures/fig2_fault_specific_performance.png",
+      "sha256": "c1cccf1a60ecc4a6a74a2aefb1a0695c3edc83f456468e19e4677ad64ad8cc4a",
+      "source": "output/phase2/figures/fig2_fault_specific_performance.png"
+    },
+    {
+      "repository_path": "phase2/figures/fig2_fault_specific_performance.svg",
+      "sha256": "b6e8628d2a01b4253270712d227f902186dca6f7e66f60b7f1e7fff16a3fc227",
+      "source": "output/phase2/figures/fig2_fault_specific_performance.svg"
+    },
+    {
+      "repository_path": "phase2/figures/fig3_paired_comparisons.pdf",
+      "sha256": "e59d5606a6eb3458948456205180287a6cc30df563af17c1882976a262248a1c",
+      "source": "output/phase2/figures/fig3_paired_comparisons.pdf"
+    },
+    {
+      "repository_path": "phase2/figures/fig3_paired_comparisons.png",
+      "sha256": "fff920ba57aac0fbf820527d01701f54597c8f55ee10b39cea84aab56f56d7d4",
+      "source": "output/phase2/figures/fig3_paired_comparisons.png"
+    },
+    {
+      "repository_path": "phase2/figures/fig3_paired_comparisons.svg",
+      "sha256": "97cd3f9f51db3cbba41a8eb67909d5416f6e6a4751274add7ded7abe16614cfb",
+      "source": "output/phase2/figures/fig3_paired_comparisons.svg"
+    },
+    {
+      "repository_path": "phase2/figures/fig4_computational_expenditure.pdf",
+      "sha256": "20a1129cc9ecbae06b7b40eb5da3b1e8f20bcf04b130a428599be2911bf89c58",
+      "source": "output/phase2/figures/fig4_computational_expenditure.pdf"
+    },
+    {
+      "repository_path": "phase2/figures/fig4_computational_expenditure.png",
+      "sha256": "b1387d664c2aa2a92704057e1913db95762991b980b9616a8e2a3fef92147dd9",
+      "source": "output/phase2/figures/fig4_computational_expenditure.png"
+    },
+    {
+      "repository_path": "phase2/figures/fig4_computational_expenditure.svg",
+      "sha256": "b1c709d030ee56a0f94c9f3a22fa135ba13fbad6a43f44b21158c30782f9455e",
+      "source": "output/phase2/figures/fig4_computational_expenditure.svg"
+    },
+    {
+      "repository_path": "phase2/figures/figS1_specialist_rejections.pdf",
+      "sha256": "c2f8b10ee1e97e7ef65413a289d0170eef48a182413080b99dd6028883dcfad2",
+      "source": "output/phase2/figures/figS1_specialist_rejections.pdf"
+    },
+    {
+      "repository_path": "phase2/figures/figS1_specialist_rejections.png",
+      "sha256": "0ceba9225fdff0d10ed7e718c0d981422dde264c3e35c9da8069998d383c6422",
+      "source": "output/phase2/figures/figS1_specialist_rejections.png"
+    },
+    {
+      "repository_path": "phase2/figures/figS1_specialist_rejections.svg",
+      "sha256": "515a9cf7c9cda2c48f6804b0d6a0ae18ea6281c2469201e4960afcc33b25c27f",
+      "source": "output/phase2/figures/figS1_specialist_rejections.svg"
+    },
+    {
+      "repository_path": "phase2/figures/figure_manifest.json",
+      "sha256": "ec7cd18fbe0837a879c15871f3fd06455671ad561ffecedb6995b59c60e7fd08",
+      "source": "output/phase2/figures/figure_manifest.json"
+    },
+    {
+      "repository_path": "phase2/review/ambiguity_flags.jsonl",
+      "sha256": "83969e8d61075aa3f9da7629a786f91871dcd5db9159cc5d5deaf8be77af6c80",
+      "source": "output/phase2/review/ambiguity_flags.jsonl"
+    },
+    {
+      "repository_path": "phase2/review/blinded_review.jsonl",
+      "sha256": "c15786c704263243f75725853b4d7afbf33be834bd624f5133c9a12114c91124",
+      "source": "output/phase2/review/blinded_review.jsonl"
+    },
+    {
+      "repository_path": "phase2/review/compare_frozen_review.py",
+      "sha256": "233ccfada43495994216edd4ab48d19f6437d51bdff8e33da95965f358e3b582",
+      "source": "output/phase2/review/compare_frozen_review.py"
+    },
+    {
+      "repository_path": "phase2/review/conduct_blinded_review.py",
+      "sha256": "42e586e06813ade850e53d392481dd1128da058a549c258c207031cf0f566975",
+      "source": "output/phase2/review/conduct_blinded_review.py"
+    },
+    {
+      "repository_path": "phase2/review/disputed_labels.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "output/phase2/review/disputed_labels.jsonl"
+    },
+    {
+      "repository_path": "phase2/review/review_freeze.json",
+      "sha256": "1fe9f100d7eeaa91cbd48316a8ea5959c0e44d110f6f5f565321807a4d566506",
+      "source": "output/phase2/review/review_freeze.json"
+    },
+    {
+      "repository_path": "phase2/review/semantic_review_summary.json",
+      "sha256": "665e88084d67d9102cf8325477070bafb10c60fe47e7fdbf6fd6b8a647fdec84",
+      "source": "output/phase2/review/semantic_review_summary.json"
+    },
+    {
+      "repository_path": "phase2/review/semantic_review_summary.md",
+      "sha256": "cc9c1fc9afde81a86a2a334e0df1d6d4456678329e833c353f16d24e23e3ab53",
+      "source": "output/phase2/review/semantic_review_summary.md"
+    },
+    {
+      "repository_path": "phase2/scripts/analyze_experiment.py",
+      "sha256": "9c0190d4cf8570b646732b8fe30acdc706b2e32b955ccaf0388e06ab51de8d14",
+      "source": "output/phase2/scripts/analyze_experiment.py"
+    },
+    {
+      "repository_path": "phase2/scripts/freeze_protocol.py",
+      "sha256": "bb008c8ba85017a03df57a3ddcf018ef9d622f50150bb48a0a613d595d1b8910",
+      "source": "output/phase2/scripts/freeze_protocol.py"
+    },
+    {
+      "repository_path": "phase2/scripts/make_figures.py",
+      "sha256": "f40536b75cd44aab3b9909cb79c7a3af80b50aa13711eff8b3dcb4dbf0947589",
+      "source": "output/phase2/scripts/make_figures.py"
+    },
+    {
+      "repository_path": "phase2/scripts/power_monitor.py",
+      "sha256": "88edbec45dfbcc1a55a72d1dc5727aa2ddeda8ef9e73c5bf3562c5e6fe899b88",
+      "source": "output/phase2/scripts/power_monitor.py"
+    },
+    {
+      "repository_path": "phase2/scripts/remote_manager.py",
+      "sha256": "c6b2df473bf2451e01af4eb200d0ae53b4d8c556fe4bb1b1c0f458ab6a239b9a",
+      "source": "output/phase2/scripts/remote_manager.py"
+    },
+    {
+      "repository_path": "phase2/scripts/run_experiment.py",
+      "sha256": "ac13f5f1f73132d7d5bab31fef4e99f0c95cb52524734e1ce251ca39c5de29d2",
+      "source": "output/phase2/scripts/run_experiment.py"
+    },
+    {
+      "repository_path": "phase2/scripts/validate_outputs.py",
+      "sha256": "46c038a45aba4ee58eee0b64ab37455da2410eb51b82d8e87b26d36e7a0097f8",
+      "source": "output/phase2/scripts/validate_outputs.py"
+    },
+    {
+      "repository_path": "phase2/scripts/write_experimental_handoff.py",
+      "sha256": "55393fef15b0be23bebad2c78301ccabdcefe23e3926a5d2fca7a40f9084a74d",
+      "source": "output/phase2/scripts/write_experimental_handoff.py"
+    },
+    {
+      "repository_path": "phase2/EXPERIMENTAL_HANDOFF.md",
+      "sha256": "a365d3209bdc0ddabd3f0ffa9ead4fae4db0d4ebd17926753e8d6abaad91fc1f",
+      "source": "output/phase2/EXPERIMENTAL_HANDOFF.md"
+    },
+    {
+      "repository_path": "phase2/REPRODUCTION.md",
+      "sha256": "aa434ec2f1ea66b0fc3c0db80c281a1d13249fbc89a61557b038a303de0f4b83",
+      "source": "output/phase2/REPRODUCTION.md"
+    },
+    {
+      "repository_path": "phase2/VALIDATION_REPORT.json",
+      "sha256": "d220d7222debcb09b92dcb8b70599cbe2943d2ea30bf95dbae65cfe4024f679c",
+      "source": "output/phase2/VALIDATION_REPORT.json"
+    },
+    {
+      "repository_path": "phase2/execution_manifest.json",
+      "sha256": "918d0d7ef09784e936a4f79717f612cc7e8338a994ccb9aba88b82f1c47bf829",
+      "source": "output/phase2/execution_manifest.json"
+    },
+    {
+      "repository_path": "phase2/responses.jsonl",
+      "sha256": "e385d67d7d2287d888368e133e55c8e7d3b4d773197af061d25f303ef3ccbc83",
+      "source": "output/phase2/responses.jsonl",
+      "sanitized_sha256": "ac5e544e2de3b5a03c667ba8b5908cad22b7c37029e27399bc997a2a1a076d7b"
+    },
+    {
+      "repository_path": "phase2/scientific_freeze.json",
+      "sha256": "04d41b5a985f0be0c5d2778a3feeae2d1088412176e7e3430f7a57bfc4a5e955",
+      "source": "output/phase2/scientific_freeze.json"
+    },
+    {
+      "repository_path": "phase2/scientific_protocol.json",
+      "sha256": "46f96772de55fa9f10ffc455b41517f5feb929a389f47f868612d6e38a8ea8eb",
+      "source": "output/phase2/scientific_protocol.json"
+    },
+    {
+      "repository_path": "phase2/scientific_tasks.jsonl",
+      "sha256": "9a29a27230ec23700f0f12d22f378ffa3552753dfafd281e07a4e522658811a7",
+      "source": "output/phase2/scientific_tasks.jsonl"
+    },
+    {
+      "repository_path": "phase2/status.json",
+      "sha256": "b327216e04de0020ab22a6c29ce27d69847ebe66d5e4cb986e04329e64b59d7e",
+      "source": "output/phase2/status.json"
+    },
+    {
+      "repository_path": "phase2/wave_manifest.json",
+      "sha256": "e9921525425863283bcd7056cae396ea3a027712b37d72c2cb4329caeea165f5",
+      "source": "output/phase2/wave_manifest.json"
+    },
+    {
+      "repository_path": "phase2/worker_configuration.json",
+      "sha256": "f4196de4c08d28baccd0a1e0ad92f1d9122335c75b0adc560ddd619060998c21",
+      "source": "output/phase2/worker_configuration.json",
+      "sanitized_sha256": "20de220cdb5fbb6281584520de2be3f7c373087f05c7af2b98694d1c1a16ffad"
+    },
+    {
+      "repository_path": "phase2/logs/rig2_resources.jsonl",
+      "sha256": "717943987b2c6601acb03feff02204ea8588eb907c1bebb9f79ccd175a31edea",
+      "source": "output/phase2/logs/rig2_resources.jsonl",
+      "sanitized_sha256": "72e9f7fc92839467bae783c1465c76e54f8c7e77036f320ea163a593a1c2b0fd"
+    },
+    {
+      "repository_path": "phase2/logs/rig3_resources.jsonl",
+      "sha256": "57bdc315efbb7b0b242193a30a5dcfc594cb4cd7bb820071d4937262ecef8383",
+      "source": "output/phase2/logs/rig3_resources.jsonl",
+      "sanitized_sha256": "35865e445885bb8d5eb9c4a12d41b7e096c920d4f9d2ed26922c2dbdb4b02b5b"
+    },
+    {
+      "repository_path": "phase2/logs/rig2_post_execution_verification.txt",
+      "sha256": "740cf080acf254608c8fdbdb4a93c94f72376471c2b7cd1a14b5e935d64f57c3",
+      "source": "output/phase2/logs/rig2_post_execution_verification.txt",
+      "sanitized_sha256": "7a584cbfbd24365f2ea68b1a738f47d4fbb5cbd9c83296144f93950427c20bdf"
+    },
+    {
+      "repository_path": "phase2/logs/rig3_post_execution_verification.txt",
+      "sha256": "2da9fb196f107adb1a417bf6bef05ab7ab40325fbab6d6e9cdde77b76be1a5f5",
+      "source": "output/phase2/logs/rig3_post_execution_verification.txt",
+      "sanitized_sha256": "cab56bc89763db6446ce4932f84e6f062d6466859c9b223c23a69d4d389719fb"
+    },
+    {
+      "repository_path": "phase2/logs/model_loading.json",
+      "sha256": "6cb07c874f596ade840eb981805e30bae5022046c85bfb04e2df90876cecb305",
+      "source": "output/phase2/logs/model_loading.json"
+    },
+    {
+      "repository_path": "phase2/logs/phase1_integrity_after.json",
+      "sha256": "bf08dd7f8bfada1f3a9f100ca949d839794ae3c2fd1918827ef3d3bc142d3ae1",
+      "source": "output/phase2/logs/phase1_integrity_after.json"
+    },
+    {
+      "repository_path": "phase2/logs/protocol_freeze_check.json",
+      "sha256": "4191922300c1d4d658519ad20c4c3c0e974ebd2af0b0dad94aa8485f2b3dc28a",
+      "source": "output/phase2/logs/protocol_freeze_check.json"
+    },
+    {
+      "repository_path": "phase2/logs/freeze_provenance.json",
+      "sha256": "fa8fafe2a1b84237df726bfdb579b93a1fd04b460b4e408184796f1a9be9b4f3",
+      "source": "output/phase2/logs/freeze_provenance.json"
+    },
+    {
+      "repository_path": "provenance/original_phase2_artifact_hashes.json",
+      "sha256": "903e13b07c88e952c97a83391877379307760e0cc3887825fd94e495110de72b",
+      "source": "output/phase2/artifact_hashes.json"
+    },
+    {
+      "repository_path": "provenance/readiness_model_configuration.json",
+      "sha256": "919f39a1903e5cac05e9260e93363d4a974672666f35d566a7d52086fc1d80ed",
+      "source": "output/phase2a/model_configuration.json"
+    },
+    {
+      "repository_path": "phase2a/scripts/audit_responses.py",
+      "sha256": "4cea92fb1a0bd464073b598636f26c1c7c2516d327ace61a897698d201aa217f",
+      "source": "output/phase2a/scripts/audit_responses.py"
+    },
+    {
+      "repository_path": "phase2a/worker_configuration.json",
+      "sha256": "06b5f803bae67ef7bc49b526a983663f9a9a16dc4e1c832951d1b673bdc1f079",
+      "source": "output/phase2a/worker_configuration.json",
+      "sanitized_sha256": "29afea6e5d9652febc0fb171244e1af1e02d09c6a5be2421987e1dd41e09a069"
+    }
+  ],
+  "omitted": "Manuscript drafts, bibliography checks, editorial handoffs, author worksheets, publication-formatting revisions, administrative logs, credentials, caches and model weights.",
+  "source_workspace": "Original ICONI project archive (not modified)"
+}

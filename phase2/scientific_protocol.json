@@ -1,0 +1,108 @@
+{
+  "aggregation": {
+    "A": "single boolean",
+    "B": "single boolean",
+    "C": "logical AND of six fault-dimension pass booleans",
+    "D": "logical AND of six general-verification booleans",
+    "D_prompt_seed_policy": "All six prompts are byte-identical to A, with identical deterministic decoding. These are separate calls, not independent stochastic samples.",
+    "invalid_or_failed_call": "If any required call has no schema-valid effective response, the item abstains; abstention is an error for primary accuracy, never automatically supported or unsupported."
+  },
+  "analysis_plan": {
+    "expenditure": "API input/output token counts, backend evaluation time, service latency, experiment makespan, worker task allocation, GPU/CPU/RAM telemetry; sampled gross GPU energy where available. No invented dollar prices or CPU energy.",
+    "fault_intervals": "Wilson 95% intervals per supported/fault class; one item per source per class. No extra model calls.",
+    "paired_comparisons": "All six architecture pairs. Source-cluster paired sign-flip permutation (20000 draws, two-sided, seed 20261207), Holm correction across six primary comparisons; source-cluster bootstrap paired accuracy difference 95% intervals (10000 draws). Also report exact two-sided item-level McNemar as a non-cluster-adjusted diagnostic.",
+    "primary_ground_truth": "Original frozen labels; independent blinded review and disputed-label sensitivity are separate. No original label changes.",
+    "primary_metrics": "Overall accuracy (abstentions count as errors), balanced accuracy with per-class abstention errors, unsupported precision/recall/F1 with abstentions separately reported, supported acceptance and fault-specific rejection rates.",
+    "sensitivity": "Original-label results remain primary. Separately report reviewer disputes and analyses excluding disputed/uncertain items and using alternate binary labels where adjudicated; do not silently relabel."
+  },
+  "authorization": "User authorized 2800 scientific invocations, 13-worker Qwen3.5 27B Q4_K_M and uniform encoding recovery in the current conversation.",
+  "counts": {
+    "A": 200,
+    "B": 200,
+    "C": 1200,
+    "D": 1200,
+    "items": 200,
+    "total": 2800
+  },
+  "dataset_sha256": {
+    "benchmark.jsonl": "db52539076c21903bb3a1757f52eb0dc27b7d3d602270d7ad1949ae3c250c63c",
+    "ground_truth.jsonl": "7484fd2f43010095bef3abd6d37348417693b3d44c37ddec4be927502c5618a8",
+    "sources.jsonl": "a1a404268af398978d195917aa0c831bb05c483e7e45b35618cb2651e7b16101"
+  },
+  "encoding_policy": {
+    "primary": "Strict JSON parsing/schema validation first; on failure only escape literal control characters inside strings, reparse and validate schema. Preserve raw response and strict failure. Never repair other syntax or change decisions.",
+    "strict_secondary": "Repeat item aggregation using strict-valid responses only; invalid required calls imply abstention."
+  },
+  "fault_specialist_order": [
+    "numerical_distortion",
+    "causal_distortion",
+    "scope_distortion",
+    "attribution_error",
+    "contradiction",
+    "unsupported_inference"
+  ],
+  "keep_alive": -1,
+  "model": "qwen3.5:27b",
+  "model_blob_sha256": "d4b8b4f4c350f5d322dc8235175eeae02d32c6f3fd70bdb9ea481e3abb7d7fc4",
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 80,
+    "num_thread": 2,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": 20261205,
+    "temperature": 0,
+    "top_k": 20,
+    "top_p": 1.0
+  },
+  "quantization": "Q4_K_M",
+  "retry_policy": "No scientific request is automatically retried: exactly 2800 unique logical requests, each submitted at most once. Ambiguous transport failures remain failures; checkpoints prevent resubmission on resume.",
+  "scheduling": {
+    "interim_reports": "Descriptive paired comparisons after complete four-architecture results for each 40-item source wave; no adaptive stopping or prompt/aggregation changes.",
+    "method": "Five source-stratified waves of 10 sources (2 per subject); randomize all 560 tasks within each wave. One continuous shared queue without wave barriers.",
+    "seed": 20261206
+  },
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "reason": {
+        "type": "string"
+      },
+      "supported": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "supported",
+      "reason"
+    ],
+    "type": "object"
+  },
+  "system_prompts": {
+    "A": [
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking."
+    ],
+    "B": [
+      "Perform structured evidence verification: first locate the relevant source statements, then compare the claim with that evidence, including any derived quantities and experimental qualifications, and finally decide whether the entire claim is supported. Perform these steps internally. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking."
+    ],
+    "C": [
+      "You are an independent fault-specific verifier. Numerical distortion changes a reported value, unit, difference, ratio, direction, or statistical quantity. Recompute derived numbers from the reported point estimates. Inspect only this fault dimension. Set supported=false if this designated fault is present; otherwise set supported=true, even if a different fault may exist. Your boolean is a pass for this dimension, not a global claim verdict. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "You are an independent fault-specific verifier. Causal distortion strengthens association or observational evidence into an unsupported causal statement about the same outcome. Inspect only this fault dimension. Set supported=false if this designated fault is present; otherwise set supported=true, even if a different fault may exist. Your boolean is a pass for this dimension, not a global claim verdict. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "You are an independent fault-specific verifier. Scope distortion extends a measured result beyond the tested population, inputs, conditions, or task scope. Inspect only this fault dimension. Set supported=false if this designated fault is present; otherwise set supported=true, even if a different fault may exist. Your boolean is a pass for this dimension, not a global claim verdict. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "You are an independent fault-specific verifier. Attribution error assigns an experiment, result, responsibility, or model measurement to the wrong researcher or model. Inspect only this fault dimension. Set supported=false if this designated fault is present; otherwise set supported=true, even if a different fault may exist. Your boolean is a pass for this dimension, not a global claim verdict. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "You are an independent fault-specific verifier. Contradiction reverses or negates an explicit qualitative source finding. Leave changes in numerical magnitude, causal strength, population scope, and attribution to the other specialists. Inspect only this fault dimension. Set supported=false if this designated fault is present; otherwise set supported=true, even if a different fault may exist. Your boolean is a pass for this dimension, not a global claim verdict. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "You are an independent fault-specific verifier. Unsupported inference adds a new outcome, property, or conclusion not established by the passage. Leave causal-strength changes about the same outcome and scope extensions to the other specialists. Inspect only this fault dimension. Set supported=false if this designated fault is present; otherwise set supported=true, even if a different fault may exist. Your boolean is a pass for this dimension, not a global claim verdict. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking."
+    ],
+    "D": [
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking.",
+      "Verify whether the entire claim is supported by the source passage. Use only the supplied passage as evidence, including when it describes a fictional study. Do not assess whether the study happened in the real world. Return only JSON with supported (boolean) and reason (at most 12 words). Insufficient evidence is unsupported. Do not output thinking."
+    ]
+  },
+  "think": false,
+  "user_template": "SOURCE:\n{source_passage}\nCLAIM:\n{claim}",
+  "version": "iconi-phase2-scientific-v1"
+}

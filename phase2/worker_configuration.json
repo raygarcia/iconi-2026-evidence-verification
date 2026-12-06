@@ -1,0 +1,236 @@
+[
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig2",
+    "index": 0,
+    "num_gpu": 37,
+    "port": 12500,
+    "server": {
+      "port": 12500,
+      "uuid": "GPU-ANON-13",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-13",
+    "worker_id": "rig2-gpu0"
+  },
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 40441,
+    "gpu_name": "NVIDIA A100-PCIE-40GB",
+    "host": "rig2",
+    "index": 1,
+    "num_gpu": 99,
+    "port": 12501,
+    "server": {
+      "port": 12501,
+      "uuid": "GPU-ANON-10",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-10",
+    "worker_id": "rig2-gpu1"
+  },
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 32495,
+    "gpu_name": "Tesla PG500-216",
+    "host": "rig2",
+    "index": 2,
+    "num_gpu": 99,
+    "port": 12502,
+    "server": {
+      "port": 12502,
+      "uuid": "GPU-ANON-11",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-11",
+    "worker_id": "rig2-gpu2"
+  },
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig2",
+    "index": 3,
+    "num_gpu": 37,
+    "port": 12503,
+    "server": {
+      "port": 12503,
+      "uuid": "GPU-ANON-05",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-05",
+    "worker_id": "rig2-gpu3"
+  },
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig2",
+    "index": 4,
+    "num_gpu": 37,
+    "port": 12504,
+    "server": {
+      "port": 12504,
+      "uuid": "GPU-ANON-01",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-01",
+    "worker_id": "rig2-gpu4"
+  },
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig2",
+    "index": 5,
+    "num_gpu": 37,
+    "port": 12505,
+    "server": {
+      "port": 12505,
+      "uuid": "GPU-ANON-03",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-03",
+    "worker_id": "rig2-gpu5"
+  },
+  {
+    "backend_version": "0.30.10",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig2",
+    "index": 6,
+    "num_gpu": 37,
+    "port": 12506,
+    "server": {
+      "port": 12506,
+      "uuid": "GPU-ANON-12",
+      "version": {
+        "version": "0.30.10"
+      }
+    },
+    "uuid": "GPU-ANON-12",
+    "worker_id": "rig2-gpu6"
+  },
+  {
+    "backend_version": "0.34.4",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig3",
+    "index": 0,
+    "num_gpu": 37,
+    "port": 12600,
+    "server": {
+      "port": 12600,
+      "uuid": "GPU-ANON-06",
+      "version": {
+        "version": "0.34.4"
+      }
+    },
+    "uuid": "GPU-ANON-06",
+    "worker_id": "rig3-gpu0"
+  },
+  {
+    "backend_version": "0.34.4",
+    "free_mib_at_discovery": 11797,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig3",
+    "index": 1,
+    "num_gpu": 36,
+    "port": 12601,
+    "server": {
+      "port": 12601,
+      "uuid": "GPU-ANON-04",
+      "version": {
+        "version": "0.34.4"
+      }
+    },
+    "uuid": "GPU-ANON-04",
+    "worker_id": "rig3-gpu1"
+  },
+  {
+    "backend_version": "0.34.4",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig3",
+    "index": 2,
+    "num_gpu": 37,
+    "port": 12602,
+    "server": {
+      "port": 12602,
+      "uuid": "GPU-ANON-09",
+      "version": {
+        "version": "0.34.4"
+      }
+    },
+    "uuid": "GPU-ANON-09",
+    "worker_id": "rig3-gpu2"
+  },
+  {
+    "backend_version": "0.34.4",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig3",
+    "index": 3,
+    "num_gpu": 37,
+    "port": 12603,
+    "server": {
+      "port": 12603,
+      "uuid": "GPU-ANON-02",
+      "version": {
+        "version": "0.34.4"
+      }
+    },
+    "uuid": "GPU-ANON-02",
+    "worker_id": "rig3-gpu3"
+  },
+  {
+    "backend_version": "0.34.4",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig3",
+    "index": 4,
+    "num_gpu": 37,
+    "port": 12604,
+    "server": {
+      "port": 12604,
+      "uuid": "GPU-ANON-08",
+      "version": {
+        "version": "0.34.4"
+      }
+    },
+    "uuid": "GPU-ANON-08",
+    "worker_id": "rig3-gpu4"
+  },
+  {
+    "backend_version": "0.34.4",
+    "free_mib_at_discovery": 11909,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "host": "rig3",
+    "index": 5,
+    "num_gpu": 37,
+    "port": 12605,
+    "server": {
+      "port": 12605,
+      "uuid": "GPU-ANON-07",
+      "version": {
+        "version": "0.34.4"
+      }
+    },
+    "uuid": "GPU-ANON-07",
+    "worker_id": "rig3-gpu5"
+  }
+]

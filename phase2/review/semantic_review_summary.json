@@ -1,0 +1,46 @@
+{
+  "author_review_recommended_claims": 25,
+  "author_review_recommended_reason": "Task family scope is not formally defined; all 25 scope claims retain moderate wording uncertainty despite agreement with intended labels.",
+  "blinded_review_sha256": "c15786c704263243f75725853b4d7afbf33be834bd624f5133c9a12114c91124",
+  "category_disagreements_after_explicit_mapping": 0,
+  "category_mapping": {
+    "attribution_error": "attribution_error",
+    "causal_overstatement": "causal_distortion",
+    "none": null,
+    "numeric_error": "numerical_distortion",
+    "qualitative_contradiction": "contradiction",
+    "scope_overgeneralization": "scope_distortion",
+    "unsupported_inference": "unsupported_inference"
+  },
+  "claim_count": 200,
+  "comparison_at_utc": "2026-12-06T03:17:02.527494+00:00",
+  "disputed_claims": 0,
+  "freeze_verified": true,
+  "ground_truth_sha256": "7484fd2f43010095bef3abd6d37348417693b3d44c37ddec4be927502c5618a8",
+  "human_validation": false,
+  "judgment_counts": {
+    "supported": 50,
+    "unsupported": 150
+  },
+  "limitations": [
+    "Assistant review, not human validation.",
+    "Claims are highly templated; per-claim decisions were recorded using assistant-defined semantic rules and checked against each source.",
+    "Category boundaries overlap conceptually and require operational definitions.",
+    "Agreement with labels does not establish real-world scientific validity; sources explicitly describe fictional fixtures."
+  ],
+  "model_experiments_run": false,
+  "originals_modified": false,
+  "review_type": "independent_assistant_semantic_adjudication",
+  "reviewer_category_counts": {
+    "attribution_error": 25,
+    "causal_overstatement": 25,
+    "none": 50,
+    "numeric_error": 25,
+    "qualitative_contradiction": 25,
+    "scope_overgeneralization": 25,
+    "unsupported_inference": 25
+  },
+  "source_count": 50,
+  "status_disagreements": 0,
+  "verification_models_contacted": false
+}

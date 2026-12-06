@@ -1,0 +1,42 @@
+[
+  {
+    "architecture": "A",
+    "calls": 200,
+    "strict_failures": 17,
+    "strict_valid": 183,
+    "encoding_recovered": 17,
+    "effective_valid": 200,
+    "escaped_controls": {
+      "U+000A": 17
+    }
+  },
+  {
+    "architecture": "B",
+    "calls": 200,
+    "strict_failures": 0,
+    "strict_valid": 200,
+    "encoding_recovered": 0,
+    "effective_valid": 200,
+    "escaped_controls": {}
+  },
+  {
+    "architecture": "C",
+    "calls": 1200,
+    "strict_failures": 0,
+    "strict_valid": 1200,
+    "encoding_recovered": 0,
+    "effective_valid": 1200,
+    "escaped_controls": {}
+  },
+  {
+    "architecture": "D",
+    "calls": 1200,
+    "strict_failures": 108,
+    "strict_valid": 1092,
+    "encoding_recovered": 108,
+    "effective_valid": 1200,
+    "escaped_controls": {
+      "U+000A": 108
+    }
+  }
+]

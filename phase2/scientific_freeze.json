@@ -1,0 +1,18 @@
+{
+  "phase1_sha256": {
+    "DATASET_CARD.md": "568418c28623b8af566c71de984f05a475ec1a6b274ddf8062324a406871a9f8",
+    "benchmark.jsonl": "db52539076c21903bb3a1757f52eb0dc27b7d3d602270d7ad1949ae3c250c63c",
+    "dataset_summary.csv": "1ab7a286558f4710f28acbb38325d3f5b392f412b966736884038345b93936af",
+    "generate_benchmark.py": "4388509035857e2caca9ae1e8c9abb508690a653026c8896bbf330a1324d3347",
+    "ground_truth.jsonl": "7484fd2f43010095bef3abd6d37348417693b3d44c37ddec4be927502c5618a8",
+    "sources.jsonl": "a1a404268af398978d195917aa0c831bb05c483e7e45b35618cb2651e7b16101",
+    "validate_benchmark.py": "b62a5ce0137aea385cffb866b4b76fa2e56da53c2d2765524754459ed39485e6"
+  },
+  "scientific_request_count": 2800,
+  "sha256": {
+    "scientific_protocol.json": "46f96772de55fa9f10ffc455b41517f5feb929a389f47f868612d6e38a8ea8eb",
+    "scientific_tasks.jsonl": "9a29a27230ec23700f0f12d22f378ffa3552753dfafd281e07a4e522658811a7",
+    "wave_manifest.json": "e9921525425863283bcd7056cae396ea3a027712b37d72c2cb4329caeea165f5"
+  },
+  "state": "frozen_before_scientific_execution"
+}

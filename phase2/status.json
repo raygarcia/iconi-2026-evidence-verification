@@ -1,0 +1,9 @@
+{
+  "state": "complete",
+  "completed": 2800,
+  "planned": 2800,
+  "pending_queue": 0,
+  "scientific_started_unix": 1796527234.3439932,
+  "scientific_finished_unix": 1796529438.796559,
+  "temporary_inference_workers": "stopped"
+}

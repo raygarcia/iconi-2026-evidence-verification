@@ -1,0 +1,24 @@
+{
+  "benchmark_sha256": "db52539076c21903bb3a1757f52eb0dc27b7d3d602270d7ad1949ae3c250c63c",
+  "blinding_statement": "Only benchmark.jsonl claim and source_passage fields were consulted. ground_truth.jsonl, generate_benchmark.py, Phase 2 model responses, and prior conversation were not read before this freeze.",
+  "category_counts": {
+    "attribution_error": 25,
+    "causal_overstatement": 25,
+    "none": 50,
+    "numeric_error": 25,
+    "qualitative_contradiction": 25,
+    "scope_overgeneralization": 25,
+    "unsupported_inference": 25
+  },
+  "claim_count": 200,
+  "frozen_at_utc": "2026-12-06T03:16:29.545868+00:00",
+  "frozen_before_ground_truth_read": true,
+  "human_validation": false,
+  "judgment_counts": {
+    "supported": 50,
+    "unsupported": 150
+  },
+  "review_file": "blinded_review.jsonl",
+  "reviewer_type": "independent_assistant_adjudication",
+  "sha256": "c15786c704263243f75725853b4d7afbf33be834bd624f5133c9a12114c91124"
+}

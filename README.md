@@ -1,0 +1,80 @@
+# ICONI 2026 Evidence Verification Experiment
+
+Experimental artifact repository for **Fault Injection for Evaluating Large Language Model Evidence Verification Architectures**: a frozen synthetic benchmark, verification prompts, GPU inference code, recorded responses, results and scientific validation.
+
+## Experiment contents
+
+| Material | Location |
+|---|---|
+| Dataset construction, counts and limitations | [Dataset card](phase1/DATASET_CARD.md) |
+| 50 fictional source passages | [sources.jsonl](phase1/sources.jsonl) |
+| 200 evaluation claims | [benchmark.jsonl](phase1/benchmark.jsonl) |
+| Original labels and construction contracts | [ground_truth.jsonl](phase1/ground_truth.jsonl) |
+| Frozen prompts, decoding and aggregation | [Scientific protocol](phase2/scientific_protocol.json) |
+| Exact 2,800 scheduled requests | [Scientific tasks](phase2/scientific_tasks.jsonl) |
+| Methods, measurements and limitations | [Scientific results report](phase2/EXPERIMENTAL_HANDOFF.md) |
+| Original aggregate, fault-specific and paired results | [Metrics](phase2/metrics/) |
+| Raw responses, decisions and parsing flags | [responses.jsonl](phase2/responses.jsonl) |
+| Blinded ground-truth review and scope ambiguity flags | [Semantic review](phase2/review/semantic_review_summary.md) |
+| Original experimental plots | [Figures](phase2/figures/) |
+| Recorded-data checks, error extracts and exploratory sensitivity | [Scientific validation](scientific_validation/README.md) |
+| Dataset generation and validation code | [Phase 1](phase1/) |
+| GPU execution, monitoring and analysis code | [Phase 2 scripts](phase2/scripts/) |
+
+Synthetic passages and claims are generated deterministically from assistant-authored fixed templates and invented experiment records. Their reported source-study measurements and intervals are fictional, with no raw source-study trials. Details and seed are recorded in the dataset card. The verification responses and GPU measurements in Phase 2 are actual recorded experimental observations.
+
+Ground-truth review records document label interpretation and uncertainty. Ambiguity flags support the scope-exclusion sensitivity analysis. Parsing audits document how raw response text became scored decisions. These scientific checks are necessary to interpret and reproduce the reported results. The blinded review was assistant adjudication, not human validation; its exact model/version is not recorded in the frozen review artifacts.
+
+## Results
+
+All **2,800** requests completed using Qwen 3.5 27B Q4_K_M on 13 GPU workers. Scientific inference took 36.7 minutes.
+
+| Method | Calls | Correct | Accuracy |
+|---|---:|---:|---:|
+| A Conventional | 200 | 172/200 | 86.0% |
+| B Structured | 200 | 172/200 | 86.0% |
+| C Fault specialists | 1,200 | 180/200 | 90.0% |
+| D Repeated control | 1,200 | 173/200 | 86.5% |
+
+C minus A was +4 percentage points with Holm-adjusted source-cluster p=0.222 across six primary comparisons. All methods rejected the 125 non-scope corrupted claims. Removing the 25 ambiguity-flagged scope items gives A 89.7%, B 90.3%, C 88.6% and D 89.7% accuracy on 175 items. These are conditional synthetic-benchmark results, not evidence of general architectural superiority.
+
+Strict JSON/schema checks passed for 2,675 responses. The frozen deterministic encoding policy recovered 125 literal-newline errors while preserving decisions and raw responses. There were no request failures or retries. The supplemental threshold analysis is explicitly post hoc and does not replace the primary aggregation rule.
+
+## Validate and reproduce
+
+Read-only checks from this repository root:
+
+```bash
+python3 phase1/validate_benchmark.py
+python3 phase2/scripts/validate_outputs.py
+python3 verify_repository.py
+```
+
+To recompute the supplemental scientific checks from recorded data:
+
+```bash
+python3 -B scientific_validation/analyze_recorded_data.py
+```
+
+That command makes no model or network calls. The [scientific validation guide](scientific_validation/README.md) describes its outputs. `MANIFEST.json` verifies this snapshot; `COPY_MANIFEST.json` retains original archival hashes and identifies sanitized copies. [Anonymization](ANONYMIZATION.md) explains hardware metadata changes.
+
+To recompute primary metrics and plots, use an environment with NumPy, SciPy and Matplotlib (see `requirements-analysis.txt`) and a separate working copy:
+
+```bash
+python3 phase2/scripts/analyze_experiment.py --final
+python3 phase2/scripts/make_figures.py
+```
+
+These commands analyze saved observations and overwrite derived files in the working copy. They do not run inference. Historical reproduction documents retain original `output/phase2` paths; use the repository paths shown here. Scientific review scripts preserve the historical procedure and are not a substitute for a new blinded review.
+
+## GPU replication configuration
+
+The archived scientific runner is `phase2/scripts/run_experiment.py`. The portable SSH adapter takes local host addresses, an SSH identity and anonymous-to-local GPU UUID mappings from an ignored configuration file. Copy `hosts.example.json` to `hosts.local.json`, configure it locally, and set `ICONI_HOST_CONFIG` to that path. No actual network addresses, SSH credentials or model weights are distributed.
+
+The recorded experiment is fully checkpointed. A new replication needs a separate output copy and an intentionally empty checkpoint; preserve the original observations and frozen prompts. See [reproduction details](phase2/REPRODUCTION.md). Backend versions, GPU models, worker placement and measured power/resource traces are retained for reproducibility. Persistent GPU UUIDs are anonymized consistently so joins remain valid.
+
+## Snapshot and leakage check
+
+Tag `iconi-2026-experiment-v1.0` identifies this artifact release. Run `./scan_sensitive_data.sh --include-ignored --json /private/tmp/iconi-leakage-scan.json` before sharing. The offline scanner reports locations without displaying matched values. Exit codes: 0 no findings, 1 review findings, 2 incomplete checks. It is a heuristic check, not proof that all sensitive data is absent.
+
+Licensing has not been selected. Manuscript preparation and editorial files are maintained separately from this experimental repository.

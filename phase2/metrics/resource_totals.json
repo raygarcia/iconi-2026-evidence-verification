@@ -1,0 +1,47 @@
+{
+  "allocated_gpu_hours": 7.960523154669338,
+  "energy_method": "Trapezoidal sampled gross power; architecture allocation by each GPU request time overlap. Includes idle baseline during service; unassigned load/idle overhead kept separate. CPU energy not measured.",
+  "gpu_coverage_seconds": {
+    "GPU-ANON-01": 2204.452565908432,
+    "GPU-ANON-02": 2204.452565908432,
+    "GPU-ANON-03": 2204.452565908432,
+    "GPU-ANON-04": 2204.452565908432,
+    "GPU-ANON-05": 2204.452565908432,
+    "GPU-ANON-06": 2204.452565908432,
+    "GPU-ANON-07": 2204.452565908432,
+    "GPU-ANON-08": 2204.452565908432,
+    "GPU-ANON-09": 2204.452565908432,
+    "GPU-ANON-10": 2204.452565908432,
+    "GPU-ANON-11": 2204.452565908432,
+    "GPU-ANON-12": 2204.452565908432,
+    "GPU-ANON-13": 2204.452565908432
+  },
+  "gpu_energy_unassigned_kwh": 0.002228960718142593,
+  "host_resource_summary": [
+    {
+      "all_run_peak_nonavailable_ram_gib": 127.29617691040039,
+      "host": "rig2",
+      "max_cpu_busy_percent": 39.16781820973438,
+      "mean_cpu_busy_percent_all_logical_cpus": 36.05640276242063,
+      "measurement": "Whole-host telemetry; includes background processes. Nonavailable RAM is MemTotal minus MemAvailable, not summed process RSS.",
+      "scientific_min_available_ram_gib": 92.72883224487305,
+      "scientific_peak_nonavailable_ram_gib": 127.29617691040039,
+      "scientific_peak_swap_used_gib": 0.8702011108398438,
+      "scientific_samples": 1102
+    },
+    {
+      "all_run_peak_nonavailable_ram_gib": 140.46885299682617,
+      "host": "rig3",
+      "max_cpu_busy_percent": 39.81481481481482,
+      "mean_cpu_busy_percent_all_logical_cpus": 36.60358382701594,
+      "measurement": "Whole-host telemetry; includes background processes. Nonavailable RAM is MemTotal minus MemAvailable, not summed process RSS.",
+      "scientific_min_available_ram_gib": 236.0965690612793,
+      "scientific_peak_nonavailable_ram_gib": 140.46885299682617,
+      "scientific_peak_swap_used_gib": 0.0,
+      "scientific_samples": 1102
+    }
+  ],
+  "sampled_gpu_busy_equivalent_hours": 1.607101560676437,
+  "sampled_gross_gpu_energy_kwh": 0.5309594971763976,
+  "scientific_makespan_s": 2204.452565908432
+}

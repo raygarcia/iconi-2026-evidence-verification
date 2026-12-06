@@ -1,0 +1,3 @@
+host,scientific_samples,mean_cpu_busy_percent_all_logical_cpus,max_cpu_busy_percent,scientific_peak_nonavailable_ram_gib,all_run_peak_nonavailable_ram_gib,scientific_min_available_ram_gib,scientific_peak_swap_used_gib,measurement
+rig2,1102,36.05640276242063,39.16781820973438,127.29617691040039,127.29617691040039,92.72883224487305,0.8702011108398438,"Whole-host telemetry; includes background processes. Nonavailable RAM is MemTotal minus MemAvailable, not summed process RSS."
+rig3,1102,36.60358382701594,39.81481481481482,140.46885299682617,140.46885299682617,236.0965690612793,0.0,"Whole-host telemetry; includes background processes. Nonavailable RAM is MemTotal minus MemAvailable, not summed process RSS."

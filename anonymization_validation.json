@@ -1,0 +1,19 @@
+{
+  "gpu_count": 13,
+  "metadata_sanitized_files": [
+    "phase2/logs/rig2_post_execution_verification.txt",
+    "phase2/logs/rig2_resources.jsonl",
+    "phase2/logs/rig3_post_execution_verification.txt",
+    "phase2/logs/rig3_resources.jsonl",
+    "phase2/metrics/final_results.json",
+    "phase2/metrics/gpu_resource_summary.csv",
+    "phase2/metrics/gpu_resource_trace.csv",
+    "phase2/metrics/resource_totals.json",
+    "phase2/responses.jsonl",
+    "phase2/worker_configuration.json",
+    "phase2a/worker_configuration.json"
+  ],
+  "scientific_json_values_preserved": true,
+  "dataset_protocol_tasks_runner_and_publication_artifacts_byte_unchanged": true,
+  "protected_artifacts_checked": 54
+}

@@ -1,0 +1,9 @@
+{
+  "frozen": true,
+  "scientific_calls": 2800,
+  "hashes": {
+    "scientific_protocol.json": "46f96772de55fa9f10ffc455b41517f5feb929a389f47f868612d6e38a8ea8eb",
+    "scientific_tasks.jsonl": "9a29a27230ec23700f0f12d22f378ffa3552753dfafd281e07a4e522658811a7",
+    "wave_manifest.json": "e9921525425863283bcd7056cae396ea3a027712b37d72c2cb4329caeea165f5"
+  }
+}

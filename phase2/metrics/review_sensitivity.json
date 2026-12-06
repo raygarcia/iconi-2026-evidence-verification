@@ -1,0 +1,33 @@
+{
+  "alternate_binary_labels": "No alternate binary labels applied; see blinded review disputes separately.",
+  "excluded_flagged_claim_ids": [
+    "C-0cf98bbc11f87d7b3e39df6f74636a1b",
+    "C-0ee1978809caa6211b0fbfdfa2e11cab",
+    "C-1bca634705ea4435a316c3bc290b50a4",
+    "C-225ec6d2e50be9ed7720db2fb03f5e31",
+    "C-31991c7f33dfaf9eec9e054561e72efb",
+    "C-45a4f5e80e659614e45d43099b2af3f2",
+    "C-4fe4310a7b3b6c7071f0b6d8c39273b1",
+    "C-55c4017adbc05d95c1b48f92c9a97847",
+    "C-5fd29a5c60badbe53d65d9799cc57126",
+    "C-7a543bb1b055b25b1a986b895e284550",
+    "C-8dc885c4983a1701f405bdd973ca8e13",
+    "C-a06a54d67d37d5e28f33fe521b1144c2",
+    "C-ab13e88c38af2d07de5d2f494ac15f13",
+    "C-b7c9614552bb8f580be9bfa5461f2719",
+    "C-d2c0047931e4d78423b3b4a754031f91",
+    "C-d33ddec33c29a9f97686d27979c44690",
+    "C-d3a076fbfce40054b9b52923fa30d395",
+    "C-d9590a0d37ab453c2b7778f3fb8613fd",
+    "C-d961c7fd86af45535356f42ebd45b4d5",
+    "C-dbdc814a1535d26daaab0640303ad672",
+    "C-e1856dee3ba4aa9c0811445e003af787",
+    "C-e43fb2fb8935a9e949a9fa90b3a56ac2",
+    "C-f47e7fa682b3f5cec8cb48dfa95dc9c8",
+    "C-f81ade35b50ba4a5d19c86a2eb1ded67",
+    "C-fb0841de8637196c1b2322282f35fde6"
+  ],
+  "original_labels_unchanged": true,
+  "original_primary_n": 200,
+  "sensitivity_n": 175
+}

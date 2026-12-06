@@ -1,0 +1,25 @@
+{
+  "architecture_calls": {
+    "A": 200,
+    "B": 200,
+    "C": 1200,
+    "D": 1200
+  },
+  "automatic_retries": 0,
+  "blind_review_hash_verified": true,
+  "duplicate_accounting": 0,
+  "effective_json_valid": 2800,
+  "encoding_recovered": 125,
+  "frozen_prompts_and_schedule_unchanged": true,
+  "independent_reaggregation_matches": true,
+  "original_phase1_hashes_unchanged": true,
+  "request_failures": 0,
+  "runner_unchanged_since_launch": true,
+  "scientific_calls": 2800,
+  "scope_ambiguities_preserved_separately": 25,
+  "semantic_review_is_human": false,
+  "source_count": 50,
+  "strict_json_valid": 2675,
+  "unique_claims": 200,
+  "validation_exceptions": 0
+}

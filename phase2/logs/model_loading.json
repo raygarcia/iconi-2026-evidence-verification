@@ -1,0 +1,161 @@
+{
+  "wall_s": 33.88023291598074,
+  "workers": [
+    {
+      "elapsed_s": 33.55968904495239,
+      "response": {
+        "created_at": "2026-12-06T03:20:33.91424377Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu0"
+    },
+    {
+      "elapsed_s": 23.218656063079834,
+      "response": {
+        "created_at": "2026-12-06T03:20:23.574032068Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu1"
+    },
+    {
+      "elapsed_s": 25.50636315345764,
+      "response": {
+        "created_at": "2026-12-06T03:20:25.794551451Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu2"
+    },
+    {
+      "elapsed_s": 33.55514693260193,
+      "response": {
+        "created_at": "2026-12-06T03:20:33.909750561Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu3"
+    },
+    {
+      "elapsed_s": 33.87159824371338,
+      "response": {
+        "created_at": "2026-12-06T03:20:34.167697371Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu4"
+    },
+    {
+      "elapsed_s": 33.873509883880615,
+      "response": {
+        "created_at": "2026-12-06T03:20:34.229079199Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu5"
+    },
+    {
+      "elapsed_s": 33.548940896987915,
+      "response": {
+        "created_at": "2026-12-06T03:20:33.92722752Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig2-gpu6"
+    },
+    {
+      "elapsed_s": 18.51535201072693,
+      "response": {
+        "created_at": "2026-12-06T03:20:18.84960484Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig3-gpu0"
+    },
+    {
+      "elapsed_s": 18.50853705406189,
+      "response": {
+        "created_at": "2026-12-06T03:20:18.860877573Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig3-gpu1"
+    },
+    {
+      "elapsed_s": 18.8647677898407,
+      "response": {
+        "created_at": "2026-12-06T03:20:19.29175597Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig3-gpu2"
+    },
+    {
+      "elapsed_s": 18.51807188987732,
+      "response": {
+        "created_at": "2026-12-06T03:20:18.824131427Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig3-gpu3"
+    },
+    {
+      "elapsed_s": 18.503988027572632,
+      "response": {
+        "created_at": "2026-12-06T03:20:18.815317843Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig3-gpu4"
+    },
+    {
+      "elapsed_s": 18.36134696006775,
+      "response": {
+        "created_at": "2026-12-06T03:20:18.789118378Z",
+        "done": true,
+        "done_reason": "load",
+        "model": "qwen3.5:27b",
+        "response": ""
+      },
+      "verification_request": false,
+      "worker_id": "rig3-gpu5"
+    }
+  ]
+}

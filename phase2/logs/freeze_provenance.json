@@ -1,0 +1,8 @@
+{
+  "freeze_file_mtime_unix": 1796527046.1894581,
+  "controller_started_unix": 1796527114.66323,
+  "scientific_started_unix": 1796527234.3439932,
+  "filesystem_freeze_predates_controller": true,
+  "freeze_state": "read-only content hashes checked by runner before startup",
+  "timestamps_are_observed_filesystem_metadata": true
+}

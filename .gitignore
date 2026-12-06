@@ -1,0 +1,31 @@
+# Local configuration, credentials, model weights and generated caches
+.DS_Store
+~$*
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.local.json
+*.pem
+*.key
+*.gguf
+*.safetensors
+.venv/
+.private/
+# Future run administrative logs are private. Scientific measurements are allowed.
+/phase2/logs/*
+!/phase2/logs/rig2_resources.jsonl
+!/phase2/logs/rig3_resources.jsonl
+!/phase2/logs/rig2_post_execution_verification.txt
+!/phase2/logs/rig3_post_execution_verification.txt
+!/phase2/logs/model_loading.json
+!/phase2/logs/phase1_integrity_after.json
+!/phase2/logs/protocol_freeze_check.json
+!/phase2/logs/freeze_provenance.json
+# Keep authoring and editorial material outside the experimental repository.
+*.docx
+/manuscript/
+/local_author_materials/
+/final_validation/
+/FINAL_VALIDATION_HANDOFF.md
+/phase2/publication_revision/
