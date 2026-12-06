@@ -5,9 +5,13 @@
     ".gitattributes": "70005eced6a05db411361abf041514eaa1605adffb8ec34e8bb6e6a1b564e21a",
     ".gitignore": "cf7292ae15884bac23ede50407d82a4ceabd79df3191e407cce74e5cc1263792",
     "ANONYMIZATION.md": "08aa7af179ebf379a5886bbd025872a839d7ee3d604f454ec68818af526a7ff5",
+    "CITATION.cff": "2e1dab06c236dae7a49216372b591bd3bb6fd76e6a611dffae81c0ddf297b0ce",
     "COPY_MANIFEST.json": "218a2ba23f3a97344f2e914c5efe664a8c47719864093a46e494c4dc4dce41af",
-    "PUBLICATION_READINESS_HANDOFF.md": "0af9523aedc36711d656b8346ff2b57ca6de7b02f25e49723a6cfc2853dcecf7",
-    "README.md": "48b800608c0b099186ac0d8ee4dd3d740a952a2c00e8639c8203b38b449b8a8e",
+    "LICENSE": "eb75c76cf6ad0b907da202efb27379fdffb3176a5bf32a445dd4533cb25146e5",
+    "LICENSE-DATA": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "LICENSING.md": "e70da2041514f1aad6aec561227cb20076974d14e68a921609203e5595ca367c",
+    "PUBLICATION_READINESS_HANDOFF.md": "cb58a2e44b30e43b84041081958c70f467c30e61986a1902a58d9cbe989a48c0",
+    "README.md": "26c110955e111dd2fd0a4cd6ec6cde29879db78b46d7fb8c244ecee7f49fd04a",
     "REPRODUCING.md": "09aed7a8d0afe0edfeeddb44ce3885025d5530ce866765d6d5c1cac84797e568",
     "anonymization_validation.json": "ca3be55c88ea347934ada6f3f5ee3ea44056a7e44e5b4985bfd83318ed1a4f93",
     "hosts.example.json": "877b7e7ea7839df213643c2e8faf67df4d40c041a95d0881cc577ea9153fafbc",
@@ -139,7 +143,12 @@
   },
   "visibility": "private",
   "hardware_metadata_anonymized": true,
-  "release": "iconi-2026-experiment-v1.2",
-  "publication_status_at_preparation": "private_pending_author_approval",
-  "post_review_author_correction_recorded": true
+  "release": "iconi-2026-experiment-v1.3",
+  "post_review_author_correction_recorded": true,
+  "publication_status": "public",
+  "licensing": {
+    "software": "MIT",
+    "research_content": "CC-BY-4.0",
+    "scope": "LICENSING.md"
+  }
 }

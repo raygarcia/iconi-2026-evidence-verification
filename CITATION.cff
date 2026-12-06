@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite this reproducibility package when using its code or research artifacts. Software
+  is MIT; research content is CC BY 4.0, with scopes defined in LICENSING.md.
+type: software
+title: 'ICONI 2026 Evidence Verification Experiment: Reproducibility Package'
+authors:
+- family-names: Garcia
+  given-names: Raymond
+version: '1.3'
+date-released: '2026-12-06'
+url: https://github.com/raygarcia/iconi-2026-evidence-verification/releases/tag/iconi-2026-experiment-v1.3
+repository-code: https://github.com/raygarcia/iconi-2026-evidence-verification
+license:
+- MIT
+- CC-BY-4.0
+abstract: Frozen synthetic claim-to-source benchmark, verification prompts, recorded GPU inference responses,
+  original results and separate post-hoc author-adjudication sensitivity analyses. Version 1.3 adds licensing
+  and citation metadata without changing experimental artifacts or human judgments.
+keywords:
+- evidence verification
+- large language models
+- fault injection
+- synthetic benchmark
+- reproducibility
+- human adjudication

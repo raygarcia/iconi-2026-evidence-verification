@@ -91,4 +91,11 @@ The recorded experiment is fully checkpointed. A new replication needs a separat
 
 Tag `iconi-2026-experiment-v1.0` preserves the original artifact release. `iconi-2026-experiment-v1.1` preserves the sealed author-adjudication package and its historical four-label-change sensitivity. `iconi-2026-experiment-v1.2` adds the separate post-review correction, fifth analysis track and [S033 construction assessment](human_adjudication/S033_CONSTRUCTION_ASSESSMENT.md). See [PUBLICATION_READINESS_HANDOFF.md](PUBLICATION_READINESS_HANDOFF.md) and [REPRODUCING.md](REPRODUCING.md). Run `./scan_sensitive_data.sh --include-ignored --json /private/tmp/iconi-leakage-scan.json` before sharing. The offline scanner reports locations without displaying matched values. Exit codes: 0 no findings, 1 review findings, 2 incomplete checks. It is a heuristic check, not proof that all sensitive data is absent.
 
-Licensing has not been selected. Manuscript preparation and editorial files are maintained separately from this experimental repository.
+## License and citation
+
+- **Software:** [MIT](LICENSE).
+- **Research content:** [CC BY 4.0](LICENSE-DATA), including benchmark/prompt content, recorded results and the released human-adjudication records, to the extent applicable rights are controlled by the licensor.
+- [LICENSING.md](LICENSING.md) defines the scopes, including research content embedded in scripts, attribution and third-party exclusions.
+- [CITATION.cff](CITATION.cff) provides the preferred citation for this reproducibility package. No unpublished-paper DOI or ORCID is assumed.
+
+`iconi-2026-experiment-v1.3` adds licensing and citation metadata only. v1.0, v1.1 and v1.2 releases and all experimental artifacts/human judgments remain unchanged. Manuscript preparation and editorial files are maintained separately from this experimental repository.
