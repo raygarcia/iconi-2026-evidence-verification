@@ -75,6 +75,8 @@ The archived phase-2 validator recomputes decisions and checks the protocol but 
 
 ### Five separate analysis tracks
 
+The released results include five analysis tracks, each answering a different question. The primary experiment measures performance on all 200 claims using the original labels. The sensitivity analyses examine how the findings change when ambiguous scope claims are excluded or author-reviewed labels are applied. A separate exploratory analysis tests different thresholds for combining the six verification responses. The table below identifies the claims, labels and decision rules used in each track so you can compare the results while keeping the original experiment distinct from later analyses.
+
 | Analysis | N | Supported / unsupported | Labels and decisions | Reproduction / saved result |
 |---|---:|---:|---|---|
 | 1. Frozen primary experiment | 200 | 50 / 150 | Original labels; A/B single response, C/D AND of six pass booleans | `phase2/metrics/aggregate_metrics.csv`; `human_adjudication/results/performance.json` |
