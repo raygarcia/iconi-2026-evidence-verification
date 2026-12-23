@@ -75,15 +75,15 @@ The archived phase-2 validator recomputes decisions and checks the protocol but 
 
 ### Five separate analysis tracks
 
-Each track answers a specific question using the recorded model responses:
+The table compares five analyses of the recorded model responses. Read its columns as follows:
 
-- **Primary experiment:** How did each architecture perform on all 200 claims under the original labels and decision rules?
-- **Scope-exclusion sensitivity:** How do the results change when all 25 scope claims are removed?
-- **Historical author-label sensitivity:** How do the results change when the sealed author judgments are applied and ambiguous claims are excluded?
-- **Exploratory aggregation thresholds:** How do the results change when C and D require different numbers of supporting responses to accept a claim?
-- **Post-review author-correction sensitivity:** How do the results change after the separate correction restores three relative-change controls to supported labels?
+- **Analysis:** The name and purpose of the analysis track.
+- **N:** The number of claims included in that analysis, after any exclusions. This counts claims, not model calls.
+- **Supported / unsupported:** The numbers of claims assigned to each reference-label class for scoring. For example, `50 / 150` means 50 supported and 150 unsupported claims. These are scoring labels, not the model's predictions; the two counts sum to N.
+- **Labels and decisions:** The reference labels, exclusions and rules used to turn model responses into an accept/reject decision. For C and D, **AND** means all six responses must pass; **k-of-6** means at least k responses must pass.
+- **Reproduction / saved result:** Repository paths to the script that recomputes the analysis, the saved results, or both. Use these paths to locate the evidence behind each track.
 
-Use the table to compare sample sizes, class counts, label choices and decision rules, and to locate the corresponding results. The later analyses supplement the frozen primary experiment; they do not replace it.
+The later analyses supplement the frozen primary experiment; they do not replace it.
 
 | Analysis | N | Supported / unsupported | Labels and decisions | Reproduction / saved result |
 |---|---:|---:|---|---|
