@@ -41,7 +41,7 @@ An existing output folder is never overwritten. The launcher rejects output path
 
 ## Deeper dive
 
-The sections below explain the checks, distinguish the analysis tracks, and show how to run individual analyses. For the complete plot-and-summary workflow, use the quick start above.
+The quick start shows you the results. This deeper dive explains how they were produced, what the verification checks establish, and how to explore the analyses yourself. It distinguishes the original experiment from the later sensitivity analyses, explains why those comparisons matter, and provides commands for regenerating individual outputs. All analyses use the recorded model responses, so you can examine the evidence without rerunning the models or using a GPU.
 
 <a id="verify-the-snapshot-and-scientific-inputs"></a>
 
