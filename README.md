@@ -54,34 +54,18 @@ The author-label sensitivity analysis **does not constitute independently valida
 
 ## Validate and reproduce
 
-Read-only checks from this repository root:
+Follow the [quick start](REPRODUCING.md#quick-start) to verify the release and generate **fresh plots plus a readable results summary** in a separate output folder:
 
 ```bash
-python3 phase1/validate_benchmark.py
-python3 verify_repository.py
-python3 -B human_adjudication/analyze.py --check
-python3 -B human_adjudication/analyze_post_review_correction.py --check
-python3 -B human_adjudication/assess_scope_construction.py
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-reproduce.txt
+python3 reproduce.py
 ```
 
-See [what each verification command checks](REPRODUCING.md#verify-the-snapshot-and-scientific-inputs), including the meaning of `-B` and `--check`.
+Open `../iconi-reproduced-results/SUMMARY.html` afterward. The launcher uses saved model responses, makes no new inference calls and preserves the archive. See the [deeper dive](REPRODUCING.md#deeper-dive) for check-only commands, analysis-track explanations and individual analysis instructions.
 
-To recompute the supplemental scientific checks from recorded data:
-
-```bash
-python3 -B scientific_validation/analyze_recorded_data.py
-```
-
-That command makes no model or network calls. The [scientific validation guide](scientific_validation/README.md) describes its outputs. `MANIFEST.json` verifies this snapshot; `COPY_MANIFEST.json` retains original archival hashes and identifies sanitized copies. [Anonymization](ANONYMIZATION.md) explains hardware metadata changes.
-
-To recompute primary metrics and plots, use an environment with NumPy, SciPy and Matplotlib (see `requirements-analysis.txt`) and a separate working copy:
-
-```bash
-python3 phase2/scripts/analyze_experiment.py --final
-python3 phase2/scripts/make_figures.py
-```
-
-These commands analyze saved observations and overwrite derived files in the working copy. They do not run inference. Historical reproduction documents retain original `output/phase2` paths; use the repository paths shown here. Scientific review scripts preserve the historical procedure and are not a substitute for a new blinded review.
+`MANIFEST.json` verifies this snapshot; `COPY_MANIFEST.json` retains original archival hashes and identifies sanitized copies. [Anonymization](ANONYMIZATION.md) explains hardware metadata changes.
 
 ## GPU replication configuration
 

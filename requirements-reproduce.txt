@@ -1,0 +1,4 @@
+# Quick-start plot generation; Python 3.10+
+numpy>=1.22
+scipy>=1.11
+matplotlib>=3.5

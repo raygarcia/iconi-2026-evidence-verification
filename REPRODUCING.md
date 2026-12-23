@@ -2,7 +2,7 @@
 
 ## Quick start
 
-Use this path to check the released data and recompute the primary and author-label sensitivity results from saved model responses. You need **Python 3.10 or newer**; no GPU, model downloads or extra Python packages are required for these checks.
+Generate fresh plots and a readable results summary from the released model responses. You need **Python 3.10 or newer**. No GPU or model downloads are needed.
 
 1. Download and extract the repository, or clone it:
 
@@ -11,29 +11,53 @@ Use this path to check the released data and recompute the primary and author-la
    cd iconi-2026-evidence-verification
    ```
 
-2. From the repository folder, run these five commands in order:
+2. Create an environment and install the plotting packages (macOS/Linux):
 
    ```bash
-   python3 verify_repository.py
-   python3 phase1/validate_benchmark.py
-   python3 -B human_adjudication/analyze.py --check
-   python3 -B human_adjudication/analyze_post_review_correction.py --check
-   python3 -B human_adjudication/assess_scope_construction.py
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python3 -m pip install -r requirements-reproduce.txt
    ```
 
-3. Confirm that every command finishes successfully. The snapshot and author-analysis checks print `PASS`; the benchmark validator reports `"machine_errors": 0` and `"reproducibility": "byte-identical"`.
+   On Windows, activate with `.venv\Scripts\activate` in Command Prompt instead of `source .venv/bin/activate`.
 
-The checks compare recalculated results with the archive without replacing released outputs. They make no new model or network calls. If you only want to verify the release, you can stop here.
+3. Run the reproduction launcher:
 
-To inspect the results, open the [primary metrics](phase2/metrics/aggregate_metrics.csv), [primary and historical sensitivity results](human_adjudication/results/performance.json), or [post-review sensitivity results](human_adjudication/post_review_results/performance.json).
+   ```bash
+   python3 reproduce.py
+   ```
+
+4. Open **`../iconi-reproduced-results/SUMMARY.html`** in your browser. It includes the primary results, a separate post-review sensitivity table, explanations and all five plots. `SUMMARY.md` provides the same report as text. The output folder also contains PNG/PDF/SVG figures, recalculated metric tables, sensitivity JSON files, a run log and input/software provenance.
+
+The launcher runs the release checks, recalculates primary metrics in a temporary copy, checks them against the archive, and generates fresh plots. It leaves the released data and results unchanged. Package installation needs internet access; the reproduction run makes no model or network calls.
+
+Outputs go in a **new folder beside the repository**. To choose another location or repeat the run, use a fresh folder:
+
+```bash
+python3 reproduce.py --output-dir ../iconi-results-second-run
+```
+
+An existing output folder is never overwritten. The launcher rejects output paths inside the repository. If a check fails, it stops with an error rather than publishing a completed results folder.
 
 ## Deeper dive
 
-The sections below explain the checks, distinguish the analysis tracks, and show how to generate separate result files or rerun plots.
+The sections below explain the checks, distinguish the analysis tracks, and show how to run individual analyses. For the complete plot-and-summary workflow, use the quick start above.
 
 <a id="verify-the-snapshot-and-scientific-inputs"></a>
 
-### What the quick-start commands check
+### What the launcher checks
+
+The launcher runs these checks before generating results. To run only the checks, without plots or extra packages, use Python 3.10+ from the repository root:
+
+```bash
+python3 verify_repository.py
+python3 phase1/validate_benchmark.py
+python3 -B human_adjudication/analyze.py --check
+python3 -B human_adjudication/analyze_post_review_correction.py --check
+python3 -B human_adjudication/assess_scope_construction.py
+```
+
+Successful checks print `PASS`; the benchmark validator reports `"machine_errors": 0` and `"reproducibility": "byte-identical"`.
 
 | Command | What it checks |
 | --- | --- |
