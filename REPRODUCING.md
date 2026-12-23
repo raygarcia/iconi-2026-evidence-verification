@@ -59,13 +59,13 @@ python3 -B human_adjudication/assess_scope_construction.py
 
 Successful checks print `PASS`; the benchmark validator reports `"machine_errors": 0` and `"reproducibility": "byte-identical"`.
 
-| Command | What it checks |
+| Command | What it checks and why it matters |
 | --- | --- |
-| `verify_repository.py` | Compares repository files against the SHA-256 hashes in `MANIFEST.json`, detecting missing or modified files. |
-| `phase1/validate_benchmark.py` | Checks benchmark structure, counts, IDs, arithmetic and fault-construction rules. It also regenerates the synthetic dataset in a temporary directory and verifies an exact match with the archived dataset. |
-| `human_adjudication/analyze.py --check` | Verifies the 50 recorded author judgments and their original inputs, reconstructs model decisions from saved responses, and recomputes the original and historical sensitivity results for comparison with the archived results. |
-| `human_adjudication/analyze_post_review_correction.py --check` | Checks the separate correction that restores three relative-change controls to supported labels, then recomputes the corresponding sensitivity results while preserving the sealed judgments and historical results. |
-| `human_adjudication/assess_scope_construction.py` | Checks that all 25 scope examples use the same construction and that their sources contain sampling restrictions, including S033. It preserves the recorded judgments; it does not perform another adjudication. |
+| `verify_repository.py` | Compares repository files against the SHA-256 hashes in `MANIFEST.json`, detecting missing or modified files. **Why it matters:** a changed input or script can change the results; this establishes that your files match the declared snapshot before you interpret them. |
+| `phase1/validate_benchmark.py` | Checks benchmark structure, counts, IDs, arithmetic and fault-construction rules, then regenerates the synthetic dataset in a temporary directory for an exact comparison. **Why it matters:** construction or bookkeeping errors could be mistaken for model errors. This checks that the benchmark follows its recorded construction rules and can be recreated exactly. |
+| `human_adjudication/analyze.py --check` | Verifies the 50 recorded author judgments and their original inputs, reconstructs model decisions from saved responses, and recomputes the original and historical sensitivity results. **Why it matters:** it connects the reported scores to the recorded responses and judgments, allowing you to check how the historical label changes and exclusions affect the findings. |
+| `human_adjudication/analyze_post_review_correction.py --check` | Checks the separate correction restoring three relative-change controls to supported labels and recomputes its sensitivity results while preserving the sealed judgments and historical results. **Why it matters:** it makes the effect of the later correction reproducible while keeping the original experiment and earlier analysis available for comparison. |
+| `human_adjudication/assess_scope_construction.py` | Checks that all 25 scope examples use the same construction and that their sources contain sampling restrictions, including S033, while preserving the recorded judgments. **Why it matters:** it lets readers examine whether S033's different recorded verdict accompanies a different construction or the same shared wording issue. It does not resolve the semantic ambiguity or perform another adjudication. |
 
 The `-B` option prevents Python from creating bytecode cache files. For the two analysis commands, `--check` compares recalculated results with saved outputs without replacing them.
 
