@@ -75,7 +75,17 @@ The archived phase-2 validator recomputes decisions and checks the protocol but 
 
 ### Five separate analysis tracks
 
-The table compares five analyses of the recorded model responses. Read its columns as follows:
+The table compares five analyses of the recorded model responses.
+
+**What each row examines**
+
+- **Primary experiment:** How did each architecture perform on all 200 claims under the original labels and decision rules?
+- **Scope-exclusion sensitivity:** How do the results change when all 25 scope claims are removed?
+- **Historical author-label sensitivity:** How do the results change when the sealed author judgments are applied and ambiguous claims are excluded?
+- **Exploratory aggregation thresholds:** How do the results change when C and D require different numbers of supporting responses to accept a claim?
+- **Post-review author-correction sensitivity:** How do the results change after the separate correction restores three relative-change controls to supported labels?
+
+**How to read the columns**
 
 - **Analysis:** The name and purpose of the analysis track.
 - **N:** The number of claims included in that analysis, after any exclusions. This counts claims, not model calls.
