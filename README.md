@@ -64,19 +64,7 @@ python3 -B human_adjudication/analyze_post_review_correction.py --check
 python3 -B human_adjudication/assess_scope_construction.py
 ```
 
-These commands check the integrity and reproducibility of the archived data and results. They make no new AI-model or network calls and do not require a GPU.
-
-| Command | What it checks |
-| --- | --- |
-| `phase1/validate_benchmark.py` | Checks benchmark structure, counts, IDs, arithmetic and fault-construction rules. It also regenerates the synthetic dataset in a temporary directory and verifies an exact match with the archived dataset. |
-| `verify_repository.py` | Compares repository files against the SHA-256 hashes in `MANIFEST.json`, detecting missing or modified files. |
-| `human_adjudication/analyze.py --check` | Verifies the 50 recorded author judgments and their original inputs, reconstructs model decisions from saved responses, and recomputes the original and historical sensitivity results for comparison with the archived results. |
-| `human_adjudication/analyze_post_review_correction.py --check` | Checks the separate correction that restores three relative-change controls to supported labels, then recomputes the corresponding sensitivity results while preserving the sealed judgments and historical results. |
-| `human_adjudication/assess_scope_construction.py` | Checks that all 25 scope examples use the same construction and that their sources contain sampling restrictions, including S033. It preserves the recorded judgments; it does not perform another adjudication. |
-
-The `-B` option prevents Python from creating bytecode cache files. For the two analysis commands, `--check` compares recalculated results with saved outputs without replacing them.
-
-Passing these checks establishes file integrity and computational reproducibility. It does not independently establish that every semantic label or human judgment is correct.
+See [what each verification command checks](REPRODUCING.md#verify-the-snapshot-and-scientific-inputs), including the meaning of `-B` and `--check`.
 
 To recompute the supplemental scientific checks from recorded data:
 
