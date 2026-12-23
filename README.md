@@ -2,6 +2,12 @@
 
 Experimental artifact repository for **Fault Injection for Evaluating Large Language Model Evidence Verification Architectures**: a frozen synthetic benchmark, verification prompts, GPU inference code, recorded responses, results and scientific validation.
 
+## Start here
+
+- **View results without running code:** [primary findings](#results) and [archived plots](phase2/figures/).
+- **Reproduce the calculations:** follow the [quick start](REPRODUCING.md#quick-start) to generate an HTML report with fresh plots.
+- **Inspect the method and limitations:** read the [protocol](phase2/scientific_protocol.json) and [results guide](REPRODUCING.md#understanding-the-results).
+
 ## Experiment contents
 
 | Material | Location |
@@ -29,6 +35,8 @@ Ground-truth review records document label interpretation and uncertainty. Ambig
 
 ## Results
 
+These are the **frozen primary results**, scored against the original labels. Later sensitivity analyses are reported separately.
+
 All **2,800** requests completed using Qwen 3.5 27B Q4_K_M on 13 GPU workers. Scientific inference took 36.7 minutes.
 
 | Method | Calls | Correct | Accuracy |
@@ -39,6 +47,8 @@ All **2,800** requests completed using Qwen 3.5 27B Q4_K_M on 13 GPU workers. Sc
 | D Repeated control | 1,200 | 173/200 | 86.5% |
 
 C minus A was +4 percentage points with Holm-adjusted source-cluster p=0.222 across six primary comparisons. All methods rejected the 125 non-scope corrupted claims. Removing the 25 ambiguity-flagged scope items gives A 89.7%, B 90.3%, C 88.6% and D 89.7% accuracy on 175 items. These are conditional synthetic-benchmark results, not evidence of general architectural superiority.
+
+![Primary accuracy on the 200-claim benchmark](phase2/figures/fig1_overall_accuracy.png)
 
 Strict JSON/schema checks passed for 2,675 responses. The frozen deterministic encoding policy recovered 125 literal-newline errors while preserving decisions and raw responses. There were no request failures or retries. The supplemental threshold analysis is explicitly post hoc and does not replace the primary aggregation rule.
 
@@ -54,16 +64,13 @@ The author-label sensitivity analysis **does not constitute independently valida
 
 ## Validate and reproduce
 
-Follow the [quick start](REPRODUCING.md#quick-start) to verify the release and generate **fresh plots plus a readable results summary** in a separate output folder:
+Follow the [quick start](REPRODUCING.md#quick-start) for complete macOS/Linux and Windows instructions, prerequisites, output locations and troubleshooting. After setup, one command generates fresh plots and a readable report in a new folder beside the repository:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements-reproduce.txt
-python3 reproduce.py
+python reproduce.py
 ```
 
-Open `../iconi-reproduced-results/SUMMARY.html` afterward. The launcher uses saved model responses, makes no new inference calls and preserves the archive. See the [deeper dive](REPRODUCING.md#deeper-dive) for check-only commands, analysis-track explanations and individual analysis instructions.
+The launcher uses saved model responses, runs offline and preserves the archive. The [deeper dive](REPRODUCING.md#deeper-dive) explains checks, analysis tracks and individual analyses.
 
 `MANIFEST.json` verifies this snapshot; `COPY_MANIFEST.json` retains original archival hashes and identifies sanitized copies. [Anonymization](ANONYMIZATION.md) explains hardware metadata changes.
 

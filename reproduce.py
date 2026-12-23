@@ -9,6 +9,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -50,6 +51,81 @@ def compare_primary(metrics):
                 raise ValueError(f"Recomputed primary metric differs: {old['architecture']} / {key}")
 
 
+def render_inline(text):
+    """Render only the inline constructs emitted by this report, escaping all text."""
+    pattern = r'`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)'
+    result, position = [], 0
+    for match in re.finditer(pattern, text):
+        result.append(html.escape(text[position:match.start()]))
+        code, bold, label, url = match.groups()
+        if code is not None:
+            result.append('<code>' + html.escape(code) + '</code>')
+        elif bold is not None:
+            result.append('<strong>' + html.escape(bold) + '</strong>')
+        else:
+            result.append('<a href="' + html.escape(url, quote=True) + '">' + html.escape(label) + '</a>')
+        position = match.end()
+    result.append(html.escape(text[position:]))
+    return ''.join(result)
+
+
+def render_report(lines):
+    """Render this report's headings, lists, tables, images and inline formatting."""
+    body = []
+    in_table = in_list = False
+    for line in [*lines, '']:
+        if in_table and not line.startswith('|'):
+            body.append('</table></div>')
+            in_table = False
+        if in_list and not line.startswith('- '):
+            body.append('</ul>')
+            in_list = False
+        if line.startswith('|'):
+            cells = [c.strip() for c in line.strip('|').split('|')]
+            if all(c and set(c) <= {'-', ':'} for c in cells):
+                continue
+            tag = 'td' if in_table else 'th scope="col"'
+            if not in_table:
+                body.append('<div class="table-scroll" tabindex="0" role="region" '
+                            'aria-label="Results table; scroll horizontally on small screens"><table>')
+                in_table = True
+            closing = 'td' if tag == 'td' else 'th'
+            body.append('<tr>' + ''.join(f'<{tag}>{render_inline(c)}</{closing}>' for c in cells) + '</tr>')
+        elif line.startswith('- '):
+            if not in_list:
+                body.append('<ul>')
+                in_list = True
+            body.append('<li>' + render_inline(line[2:]) + '</li>')
+        elif line.startswith('!['):
+            label, path = line[2:].split('](', 1)
+            body.append(f'<img src="{html.escape(path[:-1], quote=True)}" '
+                        f'alt="{html.escape(label, quote=True)}" loading="lazy">')
+        elif line.startswith('#'):
+            level = len(line) - len(line.lstrip('#'))
+            title = line[level:].strip()
+            anchor = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+            body.append(f'<h{level} id="{anchor}">{render_inline(title)}</h{level}>')
+        elif line:
+            body.append('<p>' + render_inline(line) + '</p>')
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>Reproduced ICONI 2026 results</title><style>'
+            '*{box-sizing:border-box}body{max-width:1100px;margin:40px auto;padding:0 24px;'
+            'font:17px/1.6 system-ui;color:#17394a;background:#fafcfd}'
+            'h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}h2{margin-top:2em}'
+            '.table-scroll{max-width:100%;overflow-x:auto;margin:20px 0}'
+            'table{border-collapse:collapse;min-width:720px;width:100%;font-variant-numeric:tabular-nums}'
+            'td,th{padding:12px;text-align:right;border-bottom:1px solid #cbd9df}'
+            'th{background:#eaf2f5}td:first-child,th:first-child{text-align:left;min-width:230px}'
+            'li{margin:8px 0}code{font-size:.9em;background:#eaf2f5;padding:2px 4px;'
+            'overflow-wrap:anywhere}img{display:block;width:100%;height:auto;background:white}'
+            'a{color:#08718a;overflow-wrap:anywhere}a:focus-visible,.table-scroll:focus-visible'
+            '{outline:3px solid #b56b0c;outline-offset:3px}'
+            '@media(max-width:600px){body{margin:24px auto;padding:0 16px;font-size:16px}'
+            'h1{font-size:1.8em}td,th{padding:9px}ul{padding-left:22px}}'
+            '</style></head><body><main>' + '\n'.join(body) + '</main></body></html>')
+
+
 def write_summary(destination):
     primary = read_csv(destination / 'metrics/aggregate_metrics.csv')
     sensitivity = json.loads((destination / 'post-review/performance.json').read_text())
@@ -59,6 +135,14 @@ def write_summary(destination):
         'The release checks passed. Primary metrics were recalculated from the 2,800 saved '
         'model responses and matched the archived primary table (including confidence limits, '
         'within numerical tolerance). No new model inference or network calls were made.', '',
+        '- [Primary results](#primary-experiment-200-claims)',
+        '- [Post-review sensitivity](#separate-post-review-sensitivity-176-claims)',
+        '- [Plots and downloads](#fresh-plots)', '',
+        '## What was evaluated', '',
+        'Four verification architectures using one model, **Qwen 3.5 27B Q4_K_M**, '
+        'were evaluated on 200 claims derived from 50 fictional source passages. '
+        'The source-study measurements are invented fixtures; the model responses '
+        'and recorded GPU measurements are actual observations.', '',
         '## Primary experiment: 200 claims', '',
         'Original frozen labels: 50 supported and 150 unsupported claims from 50 synthetic sources. '
         'The plots use this primary analysis unless their captions state otherwise.', '',
@@ -68,11 +152,12 @@ def write_summary(destination):
     for row in primary:
         far = int(row['false_supported']) / int(row['unsupported_n'])
         frr = int(row['false_unsupported']) / int(row['supported_n'])
-        lines.append(f"| {row['architecture']} | {float(row['accuracy']):.1%} | "
+        lines.append(f"| {row['architecture']} — {ARCHITECTURES[row['architecture']]} | {float(row['accuracy']):.1%} | "
                      f"{float(row['balanced_accuracy']):.1%} | {far:.1%} | {frr:.1%} |")
-    lines += ['', 'FAR is the fraction of unsupported claims accepted; FRR is the fraction of '
-              'supported claims rejected. Balanced accuracy gives the two classes equal weight.', '']
-    lines += [f'- **{name}:** {description}.' for name, description in ARCHITECTURES.items()]
+    lines += ['', '- **Accuracy:** fraction of all claims classified correctly.',
+              '- **Balanced accuracy:** average of supported acceptance and unsupported rejection.',
+              '- **False acceptance rate (FAR):** unsupported claims accepted / all unsupported claims.',
+              '- **False rejection rate (FRR):** supported claims rejected / all supported claims.']
     lines += ['', '### How to read these results', '',
               'C accepted none of the 150 unsupported claims, but rejected 20 of the 50 supported '
               'claims. Its 90% overall accuracy therefore comes with a 40% false rejection rate. '
@@ -86,15 +171,22 @@ def write_summary(destination):
               '| Architecture | Accuracy | Balanced accuracy | False acceptance rate | False rejection rate |',
               '| --- | ---: | ---: | ---: | ---: |']
     for row in corrected:
-        lines.append(f"| {row['architecture']} | {row['accuracy']:.1%} | "
+        lines.append(f"| {row['architecture']} — {ARCHITECTURES[row['architecture']]} | {row['accuracy']:.1%} | "
                      f"{row['balanced_accuracy']:.1%} | {row['FAR']:.1%} | {row['FRR']:.1%} |")
     lines += ['', 'Author-label sensitivity is not independently validated corrected ground truth. '
               'These checks establish file integrity and computational reproducibility, not '
               'independent semantic validation of every label. Results are conditional on this '
-              'synthetic benchmark; scope wording ambiguity and template limitations apply.', '',
+              'synthetic benchmark and one model; scope wording ambiguity and template limitations apply.', '',
               '## Fresh plots', '']
     captions = json.loads((destination / 'figures/captions.json').read_text())
     # Preserve the original captions on disk; clarify historical review terminology in the report.
+    titles = {
+        'fig1_overall_accuracy': 'Overall accuracy',
+        'fig2_fault_specific_performance': 'Supported acceptance and fault rejection',
+        'fig3_paired_comparisons': 'Paired architecture comparisons',
+        'fig4_computational_expenditure': 'Computational expenditure',
+        'figS1_specialist_rejections': 'Specialist rejection patterns',
+    }
     for name, caption in captions.items():
         if name == 'fig2_fault_specific_performance':
             caption = ('Acceptance of 50 supported claims and rejection of 25 claims in each fault '
@@ -102,8 +194,8 @@ def write_summary(destination):
                        'for wording ambiguity in the archived assistant-authored review; this '
                        'was not independent per-item semantic validation. Scope-exclusion '
                        'sensitivity is reported separately.')
-        lines += [f'### {name}', '', f'![{name}](figures/{name}.png)', '', caption, '',
-                  f'[PDF](figures/{name}.pdf) · [SVG](figures/{name}.svg)', '']
+        lines += [f'### {titles[name]}', '', f'![{titles[name]}](figures/{name}.png)', '', caption, '',
+                  f'[Download PNG](figures/{name}.png) · [Download PDF](figures/{name}.pdf) · [Download SVG](figures/{name}.svg)', '']
     lines += ['## Output files', '',
               '- `metrics/`: freshly recomputed primary metrics, paired comparisons and resource accounting.',
               '- `figures/`: five figures, each in PNG, PDF and SVG, plus original captions and a figure manifest.',
@@ -113,46 +205,7 @@ def write_summary(destination):
               '- `provenance.json`: input hashes, software versions and comparison tolerance.', '']
     markdown = '\n'.join(lines)
     (destination / 'SUMMARY.md').write_text(markdown, encoding='utf-8')
-    # Render the small, controlled Markdown subset above without another dependency.
-    body = []
-    in_table = False
-    for line in lines:
-        if line.startswith('|'):
-            cells = [c.strip() for c in line.strip('|').split('|')]
-            if all(c and set(c) <= {'-', ':'} for c in cells):
-                continue
-            tag = 'td' if in_table else 'th'
-            if not in_table:
-                body.append('<table>')
-                in_table = True
-            body.append('<tr>' + ''.join(f'<{tag}>{html.escape(c)}</{tag}>' for c in cells) + '</tr>')
-            continue
-        if in_table:
-            body.append('</table>')
-            in_table = False
-        if line.startswith('!['):
-            label, path = line[2:].split('](', 1)
-            body.append(f'<img src="{html.escape(path[:-1])}" alt="{html.escape(label)}">')
-        elif line.startswith('[PDF]'):
-            name = line.split('figures/', 1)[1].split('.pdf', 1)[0]
-            body.append(f'<p><a href="figures/{name}.pdf">PDF</a> · '
-                        f'<a href="figures/{name}.svg">SVG</a></p>')
-        elif line.startswith('#'):
-            level = len(line) - len(line.lstrip('#'))
-            body.append(f'<h{level}>{html.escape(line[level:].strip())}</h{level}>')
-        elif line:
-            body.append('<p>' + html.escape(line).replace('**', '').replace('`', '') + '</p>')
-    (destination / 'SUMMARY.html').write_text(
-        '<!doctype html><html lang="en"><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>Reproduced ICONI 2026 results</title><style>'
-        'body{max-width:1000px;margin:40px auto;padding:0 24px;font:17px/1.6 system-ui;'
-        'color:#17394a;background:#fafcfd}h1,h2,h3{line-height:1.25}h2{margin-top:2em}'
-        'table{border-collapse:collapse;display:block;overflow-x:auto;width:100%}'
-        'td,th{padding:10px;text-align:right;border-bottom:1px solid #cbd9df}'
-        'td:first-child,th:first-child{text-align:left}img{width:100%;height:auto;'
-        'background:white}a{color:#087e99}</style><body>' + '\n'.join(body) + '</body></html>',
-        encoding='utf-8')
+    (destination / 'SUMMARY.html').write_text(render_report(lines), encoding='utf-8')
 
 
 def main():
@@ -173,7 +226,7 @@ def main():
                if importlib.util.find_spec(name) is None]
     if missing:
         parser.error('Missing ' + ', '.join(missing) + '. Install with: '
-                     'python3 -m pip install -r requirements-reproduce.txt')
+                     f'{sys.executable} -m pip install -r requirements-reproduce.txt')
     manifest_bytes = (ROOT / 'MANIFEST.json').read_bytes()
     manifest = json.loads(manifest_bytes)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -193,7 +246,10 @@ def main():
                                     stderr=subprocess.STDOUT)
             log.append(label + '\n' + result.stdout)
             if result.returncode:
-                raise RuntimeError(label + ' failed:\n' + result.stdout)
+                raise RuntimeError(label + ' failed:\n' + result.stdout +
+                                   '\nUse a clean checkout for snapshot/input failures. For calculation or plotting '
+                                   'errors, check the active environment and requirements-reproduce.txt. '
+                                   'No completed output folder was published.')
 
         for label, arguments in CHECKS:
             run(label, arguments)

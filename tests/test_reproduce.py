@@ -1,8 +1,10 @@
 """Safety checks for the quick-start launcher; no plotting dependencies required."""
 import csv
+from html.parser import HTMLParser
 import importlib.util
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -53,6 +55,57 @@ class ReproductionSafetyTests(unittest.TestCase):
                 writer.writerows(rows)
             with self.assertRaisesRegex(ValueError, 'primary metric differs'):
                 reproduce.compare_primary(Path(folder))
+
+    def test_report_has_semantic_formatting_and_escaped_text(self):
+        report = reproduce.render_report([
+            '# Results', '', '- **Metric:** `x < y`', '',
+            '| Method | Score |', '| --- | ---: |', '| A | 86% |', '',
+            '[Download PDF](figures/example.pdf)',
+        ])
+        self.assertIn('<ul><li>', report.replace('\n', ''))
+        self.assertIn('<strong>Metric:</strong>', report)
+        self.assertIn('<code>x &lt; y</code>', report)
+        self.assertIn('<th scope="col">Method</th>', report)
+        self.assertIn('<a href="figures/example.pdf">Download PDF</a>', report)
+        self.assertNotIn('**', report)
+
+    def test_summary_contains_names_limits_and_all_downloads(self):
+        class ReportParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links, self.images = [], []
+
+            def handle_starttag(self, tag, attrs):
+                attributes = dict(attrs)
+                if tag == 'a':
+                    self.links.append(attributes['href'])
+                if tag == 'img':
+                    self.images.append(attributes['src'])
+
+        with tempfile.TemporaryDirectory() as folder:
+            destination = Path(folder)
+            for source, target in [
+                ('phase2/metrics/aggregate_metrics.csv', 'metrics/aggregate_metrics.csv'),
+                ('human_adjudication/post_review_results/performance.json', 'post-review/performance.json'),
+                ('phase2/figures/captions.json', 'figures/captions.json'),
+            ]:
+                output = destination / target
+                output.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / source, output)
+            reproduce.write_summary(destination)
+            report = (destination / 'SUMMARY.html').read_text()
+            markdown = (destination / 'SUMMARY.md').read_text()
+            parsed = ReportParser()
+            parsed.feed(report)
+            for name in reproduce.ARCHITECTURES.values():
+                self.assertIn(name, report)
+            self.assertIn('Qwen 3.5 27B', report)
+            self.assertIn('not independently validated corrected ground truth', report)
+            self.assertEqual(len(parsed.images), 5)
+            for extension in ('.png', '.pdf', '.svg'):
+                self.assertEqual(sum(link.endswith(extension) for link in parsed.links), 5)
+            self.assertIn('\n\n- **Accuracy:**', markdown)
+            self.assertIn('<strong>Accuracy:</strong>', report)
 
 
 if __name__ == '__main__':
