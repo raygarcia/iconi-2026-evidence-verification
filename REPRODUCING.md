@@ -75,7 +75,15 @@ The archived phase-2 validator recomputes decisions and checks the protocol but 
 
 ### Five separate analysis tracks
 
-The released results include five analysis tracks, each answering a different question. The primary experiment measures performance on all 200 claims using the original labels. The sensitivity analyses examine how the findings change when ambiguous scope claims are excluded or author-reviewed labels are applied. A separate exploratory analysis tests different thresholds for combining the six verification responses. The table below identifies the claims, labels and decision rules used in each track so you can compare the results while keeping the original experiment distinct from later analyses.
+Each track answers a specific question using the recorded model responses:
+
+- **Primary experiment:** How did each architecture perform on all 200 claims under the original labels and decision rules?
+- **Scope-exclusion sensitivity:** How do the results change when all 25 scope claims are removed?
+- **Historical author-label sensitivity:** How do the results change when the sealed author judgments are applied and ambiguous claims are excluded?
+- **Exploratory aggregation thresholds:** How do the results change when C and D require different numbers of supporting responses to accept a claim?
+- **Post-review author-correction sensitivity:** How do the results change after the separate correction restores three relative-change controls to supported labels?
+
+Use the table to compare sample sizes, class counts, label choices and decision rules, and to locate the corresponding results. The later analyses supplement the frozen primary experiment; they do not replace it.
 
 | Analysis | N | Supported / unsupported | Labels and decisions | Reproduction / saved result |
 |---|---:|---:|---|---|
