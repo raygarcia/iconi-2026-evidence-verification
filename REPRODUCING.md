@@ -1,20 +1,39 @@
 # Reproducing the released analyses
 
-Run from the repository root after cloning or extracting the tagged source archive. v1.0 preserves the original experiment artifact release. v1.1 preserves the sealed author-adjudication package and historical sensitivity. v1.2 adds the separate post-review correction and fifth track. These releases do not imply independent validation of author labels.
+## Quick start
 
-## Verify the snapshot and scientific inputs
+Use this path to check the released data and recompute the primary and author-label sensitivity results from saved model responses. You need **Python 3.10 or newer**; no GPU, model downloads or extra Python packages are required for these checks.
 
-Python 3.10+ is sufficient for these commands; they make no inference or network calls:
+1. Download and extract the repository, or clone it:
 
-```bash
-python3 verify_repository.py
-python3 phase1/validate_benchmark.py
-python3 -B human_adjudication/analyze.py --check
-python3 -B human_adjudication/analyze_post_review_correction.py --check
-python3 -B human_adjudication/assess_scope_construction.py
-```
+   ```bash
+   git clone https://github.com/raygarcia/iconi-2026-evidence-verification.git
+   cd iconi-2026-evidence-verification
+   ```
 
-These commands check the integrity and reproducibility of the archived data and results. They make no new AI-model or network calls and do not require a GPU.
+2. From the repository folder, run these five commands in order:
+
+   ```bash
+   python3 verify_repository.py
+   python3 phase1/validate_benchmark.py
+   python3 -B human_adjudication/analyze.py --check
+   python3 -B human_adjudication/analyze_post_review_correction.py --check
+   python3 -B human_adjudication/assess_scope_construction.py
+   ```
+
+3. Confirm that every command finishes successfully. The snapshot and author-analysis checks print `PASS`; the benchmark validator reports `"machine_errors": 0` and `"reproducibility": "byte-identical"`.
+
+The checks compare recalculated results with the archive without replacing released outputs. They make no new model or network calls. If you only want to verify the release, you can stop here.
+
+To inspect the results, open the [primary metrics](phase2/metrics/aggregate_metrics.csv), [primary and historical sensitivity results](human_adjudication/results/performance.json), or [post-review sensitivity results](human_adjudication/post_review_results/performance.json).
+
+## Deeper dive
+
+The sections below explain the checks, distinguish the analysis tracks, and show how to generate separate result files or rerun plots.
+
+<a id="verify-the-snapshot-and-scientific-inputs"></a>
+
+### What the quick-start commands check
 
 | Command | What it checks |
 | --- | --- |
@@ -30,7 +49,7 @@ Passing these checks establishes file integrity and computational reproducibilit
 
 The archived phase-2 validator recomputes decisions and checks the protocol but writes `phase2/VALIDATION_REPORT.json`; run it only in a separate working copy.
 
-## Five separate analysis tracks
+### Five separate analysis tracks
 
 | Analysis | N | Supported / unsupported | Labels and decisions | Reproduction / saved result |
 |---|---:|---:|---|---|
@@ -42,7 +61,7 @@ The archived phase-2 validator recomputes decisions and checks the protocol but 
 
 The author-label sensitivity analysis **does not constitute independently validated corrected ground truth**. The three relative-control labels were restored to supported by an explicit post-review author correction after arithmetic verification. Original labels, sealed judgments and the earlier 48/128 sealed-label calculation remain preserved. The correction is an overlay, not an edited judgment.
 
-## Regenerate current post-review sensitivity separately
+### Regenerate current post-review sensitivity separately
 
 ```bash
 python3 -B human_adjudication/analyze_post_review_correction.py --output-dir /tmp/iconi-post-review-results
@@ -50,7 +69,7 @@ python3 -B human_adjudication/analyze_post_review_correction.py --output-dir /tm
 
 This generates four current sensitivity files (performance, sealed-to-corrected label mapping, relative-control rejection rates and validation) while checking preservation of the earlier results. No fatigue or human arithmetic-performance analysis is performed.
 
-## Regenerate historical sealed-label outputs separately
+### Regenerate historical sealed-label outputs separately
 
 ```bash
 python3 -B human_adjudication/analyze.py --output-dir /tmp/iconi-author-results
@@ -58,7 +77,7 @@ python3 -B human_adjudication/analyze.py --output-dir /tmp/iconi-author-results
 
 This creates seven JSON files containing all three scoring sets plus a same-retained-set original-label comparison, verdict counts, the 22-control rejection rates, four label changes, ambiguous exclusions and mathematical checks. It requires no private review application files.
 
-## Original metric, figure and threshold analysis
+### Original metric, figure and threshold analysis
 
 For rerunning the original NumPy/SciPy/Matplotlib analysis, use the documented version ranges in `requirements-analysis.txt`. Use a separate working copy because these archived scripts overwrite derived outputs there:
 
@@ -70,12 +89,14 @@ python3 -B scientific_validation/analyze_recorded_data.py
 
 The last command uses only the standard library and recomputes supplemental scientific records, including threshold sensitivity and encoding-recovery checks. It preserves the frozen primary inputs. Floating-point/plotting differences across library versions are not grounds to overwrite the archived outputs. Original statistical results and figures remain hashed in the released snapshot.
 
-## Historical documentation and inference replication
+### Historical documentation and inference replication
+
+Run from the repository root after cloning or extracting the tagged source archive. v1.0 preserves the original experiment artifact release. v1.1 preserves the sealed author-adjudication package and historical sensitivity. v1.2 adds the separate post-review correction and fifth track. These releases do not imply independent validation of author labels.
 
 `phase2/REPRODUCTION.md` is archived unchanged and contains historical workstation commands and original workspace-relative paths. The commands above are the portable release instructions. The original semantic-review script and reports are also preserved verbatim: their “independent assistant adjudication” terminology refers operationally to assistant-authored template/source/arithmetic checks, not independent per-item model or human semantic validation.
 
 No new inference is needed to reproduce any published analysis here. A genuinely new inference replication requires model weights, separately configured GPU/SSH hosts, explicit local UUID mappings and a new output copy with an empty checkpoint. Never remove the archived observations to force the runner to resubmit them. Model weights, private application state and credentials are not distributed.
 
-## S033 construction comparison
+### S033 construction comparison
 
 `python3 -B human_adjudication/assess_scope_construction.py` verifies the recorded 25-item operator comparison. Use `--output /tmp/iconi-S033-assessment.json` to regenerate its JSON outside the repository. This is a construction check, not a new human adjudication or inference experiment. S033's supported sealed verdict is unchanged; all 25 use the same scope operator and test-set restriction. See `human_adjudication/S033_CONSTRUCTION_ASSESSMENT.md`.
