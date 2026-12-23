@@ -36,6 +36,12 @@ For CC BY 4.0 material, give appropriate credit, link to the license and identif
 
 This artifact citation does not assert a manuscript publication status or invent a DOI/ORCID. A scholarly citation request adds no restriction beyond the applicable license terms. The full standard texts in `LICENSE` and `LICENSE-DATA` govern; this document identifies their component scopes.
 
+## Paper and presentation
+
+The PDF in `publication/` and the full presentation attached to the `iconi-2026-publication-v1.0` Release are provided for public access with distribution permission confirmed by Raymond Garcia on 2026-12-23. The PDF retains its KSII copyright notice. The author also confirmed that the presentation's footage, voice and any music are cleared for public distribution.
+
+These publication files are excluded from the package-wide MIT and CC BY 4.0 grants above. Hosting permission does not grant an additional reuse license; existing copyright notices and applicable rights remain in force. [Publication metadata](publication/artifacts.json) records the exact files, sizes and SHA-256 hashes.
+
 ## Third-party material and prior releases
 
 External dependencies, model weights and referenced publications retain their own licenses and terms. Model weights are not distributed here. These notices do not purport to relicense third-party rights or grant rights beyond those controlled by the licensor.

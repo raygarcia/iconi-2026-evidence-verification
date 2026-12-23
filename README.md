@@ -1,5 +1,7 @@
 # ICONI 2026 Evidence Verification Experiment
 
+**[Read the paper](publication/Evidence_Fault_Injection_ICONI2026.pdf)** · **[Watch the presentation](https://github.com/raygarcia/iconi-2026-evidence-verification/releases/download/iconi-2026-publication-v1.0/ICONI-PRESENTATION-V6.mp4)**
+
 Experimental artifact repository for **Fault Injection for Evaluating Large Language Model Evidence Verification Architectures**: a frozen synthetic benchmark, verification prompts, GPU inference code, recorded responses, results and scientific validation.
 
 ## Start here

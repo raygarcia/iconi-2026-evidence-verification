@@ -1,0 +1,29 @@
+{
+  "release_tag": "iconi-2026-publication-v1.0",
+  "distribution_permission": {
+    "confirmed_by": "Raymond Garcia",
+    "confirmed_on": "2026-12-23",
+    "scope": "Public distribution of this exact camera-ready PDF and the cleared full presentation video.",
+    "reuse_license": "No additional reuse license granted; existing copyright notices and rights apply."
+  },
+  "paper": {
+    "title": "Fault Injection for Evaluating Large Language Model Evidence Verification Architectures",
+    "author": "Raymond Garcia, Ph.D.",
+    "path": "publication/Evidence_Fault_Injection_ICONI2026.pdf",
+    "pages": 4,
+    "bytes": 448014,
+    "sha256": "1c3ea3450ee46f326a81505a605b733a0eeb4378630eec3a470e1f51b3f25763",
+    "url": "https://raw.githubusercontent.com/raygarcia/iconi-2026-evidence-verification/main/publication/Evidence_Fault_Injection_ICONI2026.pdf",
+    "copyright_notice": "Copyright 2026 KSII"
+  },
+  "presentation": {
+    "title": "ICONI 2026 full presentation",
+    "version": "v6",
+    "release_asset": "ICONI-PRESENTATION-V6.mp4",
+    "duration_seconds": 540.542,
+    "bytes": 201025478,
+    "sha256": "b72dcaa13a20d72e4fd10e723d3296a2c2c44755ac4f5de19290a8ab306d4ba7",
+    "url": "https://github.com/raygarcia/iconi-2026-evidence-verification/releases/download/iconi-2026-publication-v1.0/ICONI-PRESENTATION-V6.mp4",
+    "approval": "Final approved content with embedded cover; exact approved-master SHA-256 match."
+  }
+}
